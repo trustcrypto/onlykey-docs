@@ -31,7 +31,7 @@ sys-usb dom0 allow,user=root
 **Step 3 - Install OnlyKey App** - The OnlyKey app is available as a .deb file [here](https://github.com/trustcrypto/OnlyKey-App/releases/latest). If your USB qube is based on Debian, you should be able to simply download the file in an appVM and move it to your USB qube. You then install the .deb file, like this:
 
 ```
-dpkg -i OnlyKey_5.1.0_amd64.deb
+dpkg -i OnlyKey_6.0.0_amd64.deb
 ```
 
 If your USB qube is based on a non-debian Linux distribution and the .deb file is incompatible there are two additional options available.

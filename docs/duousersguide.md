@@ -32,11 +32,17 @@ If you wish to use your OnlyKey as a hardware password manager, enable other met
 
 ::: tabs
 == tab macOS
-[**Download for macOS**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.3.6/OnlyKey.App.5.3.6.dmg)
+[**Download for macOS**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0.dmg)
+
+OnlyKey App 6.0.0, a universal app for Apple silicon and Intel Macs, signed and notarized.
 == tab Windows
-[**Download for Windows**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.3.6/OnlyKey_5.3.6.exe)
+[**Download for Windows**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0.exe)
+
+OnlyKey App 6.0.0, signed by CryptoTrust LLC.
 == tab Linux
-[**Download for Linux**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.5.0/OnlyKey_5.5.0_amd64.deb)
+[**Download for Linux**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_amd64.deb)
+
+OnlyKey App 6.0.0 for Debian and Ubuntu (amd64). The .deb also installs the OnlyKey UDEV rule.
 
 If a UDEV rule has not been created previously, follow the instructions [here](/linux). The OnlyKey app may also be installed via snapcraft - [Linux Guide](/linux).
 :::

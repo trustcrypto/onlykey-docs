@@ -35,13 +35,17 @@ For information on using the app with OnlyKey see the [OnlyKey User's Guide](/us
 
 ::: tabs
 == tab macOS
-[**Download for macOS**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.3.6/OnlyKey.App.5.3.6.dmg)
-== tab Windows
-[**Download for Windows**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.3.6/OnlyKey_5.3.6.exe)
+[**Download for macOS**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0.dmg)
 
-There is also a portable version [here](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.3.6/OnlyKey_Portable_5.3.6.exe), which permits using the OnlyKey App in enterprise environments where users may not have admin rights.
+OnlyKey App 6.0.0, a universal app for Apple silicon and Intel Macs, signed and notarized.
+== tab Windows
+[**Download for Windows**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0.exe)
+
+OnlyKey App 6.0.0, signed by CryptoTrust LLC.
 == tab Linux
-[**Download for Linux**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.5.0/OnlyKey_5.5.0_amd64.deb)
+[**Download for Linux**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_amd64.deb)
+
+OnlyKey App 6.0.0 for Debian and Ubuntu (amd64). The .deb also installs the OnlyKey UDEV rule.
 
 If a UDEV rule has not been created previously, follow the instructions [here](/linux). The OnlyKey app may also be installed via snapcraft - [Linux Guide](/linux).
 :::
@@ -51,7 +55,7 @@ If a UDEV rule has not been created previously, follow the instructions [here](/
 :::
 
 :::tip "💡 Pro Tip"
-You can ensure the integrity of your downloaded file by verifying the checksum. <br>macOS SHA 256 CHECKSUM: 1f7756227af0752bf2d1071bf6f04e5a3282df54ac0125fdfb4abfab7edb115a<br>Windows SHA 256 CHECKSUM: 22fc0b80d0b11fa5b0f9a566ae11edb8aee41e53905259e2a8a948c71e45e1fe<br>Linux SHA 256 CHECKSUM: f00f056a3432d624a805596a6c6b0f2ce5d8efa8c95da1baac39599946301065<br> [ **Linux App GPG Public Key**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.3.0/CryptoTrust_LLC_pub.asc) A1D6 4A3B 496C B0F3 6E12 B46F 9A9F 520D 44EA 53D1
+You can ensure the integrity of your downloaded file by verifying the checksum. <br>macOS (OnlyKey_6.0.0.dmg) SHA 256 CHECKSUM: 4a3d6ed88039cc97b7a1b328d1ee3da9ada06832b4b29a69159be29ef7a003f4<br>Windows (OnlyKey_6.0.0.exe) SHA 256 CHECKSUM: b746adca98d0fd90e79f40a42159eb504f77bef274c7ff5f5d905a763e7eca6b<br>Linux (OnlyKey_6.0.0_amd64.deb) SHA 256 CHECKSUM: e3b0b6ae44c6a05d666e036fb9ee21e0633333865273c8c148f8808ee0a0926f<br>The Linux .deb is also signed with GPG: download [OnlyKey_6.0.0_amd64.deb.sig](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_amd64.deb.sig) and run `gpg --verify OnlyKey_6.0.0_amd64.deb.sig OnlyKey_6.0.0_amd64.deb`.<br> [ **Linux App GPG Public Key**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.3.0/CryptoTrust_LLC_pub.asc) A1D6 4A3B 496C B0F3 6E12 B46F 9A9F 520D 44EA 53D1<br>Release notes and all files: [OnlyKey App 6.0.0](https://github.com/trustcrypto/OnlyKey-App/releases/tag/v6.0.0)
 :::
 
 If you have an OnlyKey to set up, once you have installed the app proceed to [OnlyKey Setup](/usersguide#onlykey-setup)

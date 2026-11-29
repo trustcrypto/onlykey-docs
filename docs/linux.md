@@ -10,7 +10,7 @@ keywords: OnlyKey, Linux, udev
 
 ### Step 1 - Linux UDEV Rule {#udev-rule}
 
-Linux requires a UDEV rule in order for non-root users to be able to communicate with USB devices. Installing the [OnlyKey App .deb](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.5.0/OnlyKey_5.5.0_amd64.deb) will also install the UDEV rule automatically or to install manually:
+Linux requires a UDEV rule in order for non-root users to be able to communicate with USB devices. Installing the [OnlyKey App .deb](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_amd64.deb) will also install the UDEV rule automatically or to install manually:
 
 - Go to [https://github.com/trustcrypto/trustcrypto.github.io/blob/master/49-onlykey.rules](https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/pages/49-onlykey.rules) and download or create a copy of the file named `49-onlykey.rules` into the Linux directory: `/etc/udev/rules.d/`.
 
@@ -28,7 +28,7 @@ $ sudo udevadm control --reload-rules && sudo udevadm trigger
 
 For Debian user's install the DEB below.
 
-[**Linux**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.5.0/OnlyKey_5.5.0_amd64.deb)
+[**Linux**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_amd64.deb)
 
 For other Linux users you may install the OnlyKey app via [snapcraft](https://snapcraft.io/onlykey-app)
 
