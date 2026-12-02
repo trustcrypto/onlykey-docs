@@ -177,12 +177,12 @@ A file encrypted on the command line opens in the web app with the same label, a
 
 - **The identity file is not a secret key.** It only tells the plugin which OnlyKey key to use: the slot for a stored key, or the label for a derived key. Without your OnlyKey and its PIN it decrypts nothing. A derived identity does contain the label text, so pick labels you don't mind others seeing.
 - **The label is the key.** A different label, or a single changed character, gives a different key. Write your labels down.
-- **The [Password Vault](/vault) uses the same derived keys**, with the label `vault:` followed by the service name.
+- **The [Post-Quantum Vault](/vault) uses the same derived keys**, with the label `vault:` followed by the service name.
 - **Windows:** use python-onlykey 1.3.1 or later; earlier versions wrote line endings age rejects.
 
 ## Related pages {#related}
 
 - [Post-quantum keys](/pqc) - every post-quantum key type OnlyKey supports
-- [Password Vault](/vault)
+- [Post-Quantum Vault](/vault)
 - [User input modes and Webcrypt Access](/user-input-modes)
 - [age](https://age-encryption.org), [rage](https://github.com/str4d/rage), [typage](https://github.com/FiloSottile/typage)

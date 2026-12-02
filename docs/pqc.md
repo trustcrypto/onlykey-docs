@@ -17,7 +17,7 @@ OnlyKey supports four kinds:
 | **X-Wing** (ML-KEM-768 + X25519) | An ECC slot (ECC1-ECC16) | Decryption | The OnlyKey itself, or loaded | [age](/age) with a stored key |
 | **ML-KEM-768** | An ECC slot (ECC1-ECC16) | Decryption | The OnlyKey itself, or loaded | Your own tools, through the python-onlykey library |
 | **Composite PQC OpenPGP key** (ML-DSA-65 + Ed25519 signing, ML-KEM-768 + X25519 encryption) | A PQC slot (PQC1-PQC4) | Signing and decryption | Made off the device, then loaded | The [web app](/webcrypt#pqc-pgp) and onlykey-cli |
-| **Derived X-Wing** | Nothing is stored | Decryption | Derived on demand from a label | [age](/age), the [web app's age pages](/webcrypt#age) and the [Password Vault](/vault) |
+| **Derived X-Wing** | Nothing is stored | Decryption | Derived on demand from a label | [age](/age), the [web app's age pages](/webcrypt#age) and the [Post-Quantum Vault](/vault) |
 
 Derived X-Wing keys need no setup at all, so most people start there: see [age with OnlyKey](/age).
 
@@ -206,6 +206,6 @@ Each use asks you to confirm on the OnlyKey, as set by the **stored keys** [user
 ## Related pages {#related}
 
 - [age with OnlyKey](/age) - post-quantum file encryption, derived or stored keys
-- [Password Vault](/vault) - secrets stored as age files to derived X-Wing keys
+- [Post-Quantum Vault](/vault) - secrets stored as age files to derived X-Wing keys
 - [User input modes and Webcrypt Access](/user-input-modes) - how each key is confirmed
 - [Command-line utility](/command-line) - every onlykey-cli command

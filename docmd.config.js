@@ -38,7 +38,7 @@ module.exports = defineConfig({
       children: [
         { title: 'Post-Quantum Keys', path: '/pqc' },
         { title: 'age with OnlyKey', path: '/age' },
-        { title: 'Password Vault', path: '/vault' },
+        { title: 'Post-Quantum Vault', path: '/vault' },
       ],
     },
     {

@@ -24,7 +24,7 @@ The firmware is the software that runs on the OnlyKey itself. In order to load f
 
 ## Current release {#current-release}
 
-The current firmware is **3.1.0**. It adds [post-quantum keys](/pqc), [age](/age) file encryption with derived keys, the [Password Vault](/vault), separate [user input modes](/user-input-modes) and Webcrypt Access, and an encrypted, authenticated connection to the [web app](/webcrypt) at apps.onlykey.io, along with security improvements. OnlyKey and OnlyKey DUO use the same firmware file, and there is one edition.
+The current firmware is **3.1.0**. It adds [post-quantum keys](/pqc), [age](/age) file encryption with derived keys, the [Post-Quantum Vault](/vault), separate [user input modes](/user-input-modes) and Webcrypt Access, and an encrypted, authenticated connection to the [web app](/webcrypt) at apps.onlykey.io, along with security improvements. OnlyKey and OnlyKey DUO use the same firmware file, and there is one edition.
 
 - [Upgrade Guide](/upgradeguide) - back up first, then load 3.1.0
 - [Release notes](https://github.com/trustcrypto/OnlyKey-Firmware/releases/tag/v3.1.0-prod)

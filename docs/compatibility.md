@@ -29,7 +29,7 @@ If a key on firmware 3.0.4 or older is plugged in at apps.onlykey.io, the page s
 | [Post-quantum keys](/pqc) (ML-KEM-768, X-Wing) | 3.1.0 | onlykey-cli 1.3.1 |
 | [Composite PQC OpenPGP keys](/pqc#composite-pgp) | 3.1.0 | onlykey-cli 1.3.1 and Node.js to load; web app 4.0.0 to use |
 | [age](/age) | 3.1.0 | python-onlykey 1.3.1 with `[age]`; age 1.1+ or rage to decrypt |
-| [Password Vault](/vault) | 3.1.0 | web app 4.0.0 |
+| [Post-Quantum Vault](/vault) | 3.1.0 | web app 4.0.0 |
 | [User input modes](/user-input-modes) (three separate settings) | 3.1.0 | OnlyKey App 6.0.0 or onlykey-cli 1.3.1 |
 | [Webcrypt Access](/user-input-modes#webcrypt-access) | 3.1.0 | OnlyKey App 6.0.0 or onlykey-cli 1.3.1 |
 | Encrypted, authenticated web app connection ([transit v2](/webcrypt#transit-v2)) | 3.1.0 | web app 4.0.0 |

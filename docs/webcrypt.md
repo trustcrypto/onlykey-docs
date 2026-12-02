@@ -1,6 +1,6 @@
 ---
 title: OnlyKey WebCrypt (Web App)
-description: Encrypt, decrypt and sign messages and files in your browser with OnlyKey - PGP, post-quantum PGP, age and the Password Vault. Web app 4.0 at apps.onlykey.io.
+description: Encrypt, decrypt and sign messages and files in your browser with OnlyKey - PGP, post-quantum PGP, age and the Post-Quantum Vault. Web app 4.0 at apps.onlykey.io.
 slug: webcrypt
 last_updated: Nov, 25, 2026
 keywords: OnlyKey, WebCrypt, web app, OpenPGP, PGP, age, post-quantum, Vault, Keybase, Protonmail
@@ -12,7 +12,7 @@ keywords: OnlyKey, WebCrypt, web app, OpenPGP, PGP, age, post-quantum, Vault, Ke
 
 OnlyKey WebCrypt is the OnlyKey web app. It encrypts, decrypts and signs messages and files directly in your browser, with the private keys kept on your OnlyKey. Nothing you encrypt is sent over the Internet: the page runs entirely in your browser and talks to the OnlyKey over USB through FIDO2, so no drivers or software are needed.
 
-Web app 4.0 adds post-quantum encryption with [age](#age) and [composite PQC PGP keys](#pqc-pgp), a [Password Vault](/vault), and an [encrypted, authenticated connection](#transit-v2) to the OnlyKey.
+Web app 4.0 adds post-quantum encryption with [age](#age) and [composite PQC PGP keys](#pqc-pgp), a [Post-Quantum Vault](/vault), and an [encrypted, authenticated connection](#transit-v2) to the OnlyKey.
 
 ## Which site to use {#which-site}
 
@@ -34,7 +34,7 @@ The OnlyKey App's **Tools** tab opens these pages on apps.onlykey.io.
 | [Encrypt › PQC-PGP](https://apps.onlykey.io/app/pqc-encrypt) and [Decrypt › PQC-PGP](https://apps.onlykey.io/app/pqc-decrypt) | Messages with composite post-quantum PGP keys |
 | [Encrypt › AGE](https://apps.onlykey.io/app/age-encrypt) and [Decrypt › AGE](https://apps.onlykey.io/app/age-decrypt) | age files with derived post-quantum keys |
 | [Search](https://apps.onlykey.io/app/search) | Find a Keybase user or Protonmail address to send to |
-| [Vault](https://apps.onlykey.io/app/vault) | The [Password Vault](/vault) |
+| [Vault](https://apps.onlykey.io/app/vault) | The [Post-Quantum Vault](/vault) |
 | Home page: **Set Time for OTP 2FA** | Sets the OnlyKey's clock so it can generate TOTP codes when the OnlyKey App is not running |
 
 The web app works in desktop and mobile browsers that support FIDO2 security keys. See [Mobile](/mobile) for phones and tablets.
@@ -116,9 +116,9 @@ The **AGE** pages encrypt and decrypt with a post-quantum X-Wing key that the On
 
 The files open with age, rage and typage, and files they write open here. Give the `age1pq1…` recipient to anyone who wants to send you files: age 1.3 and typage encrypt to it with no plugin. See [age with OnlyKey](/age) for the command line.
 
-## Password Vault {#vault}
+## Post-Quantum Vault {#vault}
 
-The [Password Vault](/vault) keeps secrets in your browser, each encrypted to its own derived post-quantum key on the OnlyKey.
+The [Post-Quantum Vault](/vault) keeps secrets in your browser, each encrypted to its own derived post-quantum key on the OnlyKey.
 
 ## Confirming on the OnlyKey {#confirm}
 

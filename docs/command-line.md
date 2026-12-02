@@ -252,7 +252,7 @@ User input required to use a derived key (SSH/GPG agent identities)
 [More info](/user-input-modes)
 
 #### webderivemode [num]
-User input required to use a web and agent derived key - the OnlyKey web app (age pages and Password Vault) and derived X-Wing age decryption with age-plugin-onlykey. The key itself never changes with this setting.
+User input required to use a web and agent derived key - the OnlyKey web app (age pages and Post-Quantum Vault) and derived X-Wing age decryption with age-plugin-onlykey. The key itself never changes with this setting.
 0 = Challenge Code Required (the web app / age plugin shows the 3 digits); 1 = Button Press Required (default); 2 = No press (press-free per-site decryption). [More info](/user-input-modes)
 
 #### webcryptpolicy [num]

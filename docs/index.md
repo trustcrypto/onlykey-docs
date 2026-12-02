@@ -8,7 +8,7 @@ keywords: homepage
 ## Get Started With OnlyKey
 
 :::note
-**OnlyKey firmware 3.1.0 is available**, with post-quantum keys, [age](/age) file encryption, a [Password Vault](/vault) and a new web app at [apps.onlykey.io](https://apps.onlykey.io). Back up your OnlyKey first, then follow the [Upgrade Guide](/upgradeguide).
+**OnlyKey firmware 3.1.0 is available**, with post-quantum keys, [age](/age) file encryption, a [Post-Quantum Vault](/vault) and a new web app at [apps.onlykey.io](https://apps.onlykey.io). Back up your OnlyKey first, then follow the [Upgrade Guide](/upgradeguide).
 :::
 
 ::: grids
@@ -64,7 +64,7 @@ The firmware releases can be found [here.](https://github.com/trustcrypto/OnlyKe
 
 **[age with OnlyKey](/age)** - Encrypt and decrypt files with age, rage and typage using a post-quantum key on your OnlyKey.
 
-**[Password Vault](/vault)** - Keep secrets in your browser, each encrypted to its own post-quantum key on your OnlyKey.
+**[Post-Quantum Vault](/vault)** - Keep secrets in your browser, each encrypted to its own post-quantum key on your OnlyKey.
 
 **[OnlyKey CLI](/command-line)** - The OnlyKey Command-Line Utility is a command line tool targeted towards more advanced users. This can be used for configuration, scripting, and testing.
 

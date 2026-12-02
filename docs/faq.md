@@ -87,7 +87,7 @@ The International Travel Edition firmware is essentially a feature limited versi
 
 ## What post-quantum support does OnlyKey have?
 
-With firmware 3.1.0, OnlyKey can hold post-quantum keys: ML-KEM-768 and X-Wing keys, which it can generate itself, and up to four composite post-quantum OpenPGP keys (ML-DSA-65 + Ed25519 signing, ML-KEM-768 + X25519 encryption). You can use them to encrypt files with [age](/age), in the [web app](/webcrypt#pqc-pgp), and in the [Password Vault](/vault). See [Post-Quantum Keys](/pqc).
+With firmware 3.1.0, OnlyKey can hold post-quantum keys: ML-KEM-768 and X-Wing keys, which it can generate itself, and up to four composite post-quantum OpenPGP keys (ML-DSA-65 + Ed25519 signing, ML-KEM-768 + X25519 encryption). You can use them to encrypt files with [age](/age), in the [web app](/webcrypt#pqc-pgp), and in the [Post-Quantum Vault](/vault). See [Post-Quantum Keys](/pqc).
 
 ## Which web app should I use?
 

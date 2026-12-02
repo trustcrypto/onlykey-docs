@@ -590,7 +590,7 @@ Keys you load or generate in a key slot are stored keys: [OpenPGP keys](/importp
 
 ### Web and Agent Derived Key User Input Mode {#web-derive-mode}
 
-With firmware 3.1.0, OnlyKey also derives keys from a label for the [web app](/webcrypt) (its age pages and [Password Vault](/vault)) and for [age-plugin-onlykey](/age). This setting, **Web and agent derived keys** in the OnlyKey App, chooses **Button Press**, **Challenge Code** or **None (no confirmation)**, which is meant for unattended tools.
+With firmware 3.1.0, OnlyKey also derives keys from a label for the [web app](/webcrypt) (its age pages and [Post-Quantum Vault](/vault)) and for [age-plugin-onlykey](/age). This setting, **Web and agent derived keys** in the OnlyKey App, chooses **Button Press**, **Challenge Code** or **None (no confirmation)**, which is meant for unattended tools.
 
 Button Press is the default for all three on a new or factory-reset key. A key first set up on firmware older than 3.0.2 keeps Challenge Code for stored and SSH/GPG derived keys until you change it. To change them, put the OnlyKey into config mode and go to **Preferences › User Input Modes** in the OnlyKey App. The app cannot read the current settings, so it writes only the ones you choose. See [User Input Modes and Webcrypt Access](/user-input-modes) for the details, including how the challenge code works.
 
@@ -723,7 +723,7 @@ Watch a video [here](https://vimeo.com/374653109) that demonstrates using OnlyKe
 2.  **SSH Authentication** - SSH is a popular remote access tool that is often used by administrators. Thanks to the OnlyKey SSH Agent remote access can be passwordless and more secure. For information on using OnlyKey for SSH authentication see [OnlyKey SSH Agent](/onlykey-agent#ssh-agent-quickstart-guide).
 3.  **Secure Encrypted Backup** - This will backup everything including your stored accounts, preferences, and other keys to an encrypted text file. For information on backing up OnlyKey see [Secure Encrypted Backup](#secure-encrypted-backup-anywhere).
 
-4.  **Post-Quantum Keys** - With firmware 3.1.0, OnlyKey can also hold post-quantum keys: ML-KEM-768 and X-Wing keys for [age](/age) file encryption, and composite post-quantum OpenPGP keys for the [web app](/webcrypt#pqc-pgp). The [Password Vault](/vault) uses post-quantum keys derived on the device. See [Post-Quantum Keys](/pqc).
+4.  **Post-Quantum Keys** - With firmware 3.1.0, OnlyKey can also hold post-quantum keys: ML-KEM-768 and X-Wing keys for [age](/age) file encryption, and composite post-quantum OpenPGP keys for the [web app](/webcrypt#pqc-pgp). The [Post-Quantum Vault](/vault) uses post-quantum keys derived on the device. See [Post-Quantum Keys](/pqc).
 
 **How do I get started?**
 

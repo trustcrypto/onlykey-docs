@@ -71,7 +71,7 @@ With firmware 3.1.0, OnlyKey holds post-quantum keys designed to keep what you e
 
 *   [Post-quantum keys](/pqc) - ML-KEM-768 and X-Wing keys the OnlyKey generates itself, and composite post-quantum OpenPGP keys (ML-DSA-65 + Ed25519, ML-KEM-768 + X25519)
 *   [age file encryption](/age) - with a post-quantum key derived from a label, so there is nothing extra to back up, or stored on the device
-*   [Password Vault](/vault) - secrets encrypted to post-quantum keys on your OnlyKey
+*   [Post-Quantum Vault](/vault) - secrets encrypted to post-quantum keys on your OnlyKey
 
 ### SELF-DESTRUCT FEATURE {#self-destruct-feature}
 In a pinch and want to wipe your OnlyKey? Enter your self-destruct PIN to wipe EVERYTHING! Plus you can always restore from backup easily.

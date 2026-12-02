@@ -18,7 +18,7 @@ The settings change only how an operation is approved. They never change a key: 
 | --- | --- | --- | --- |
 | **SSH/GPG derived keys** | `derivedkeymode` | Keys [onlykey-agent](/onlykey-agent) derives for SSH and GPG identities (`ECC32` and `derived-v2`) | Challenge code, Button press |
 | **Stored keys (PGP, SSH, RSA and ECC slots)** | `storedkeymode` | Every key loaded or generated in a slot: RSA1-RSA4, PQC1-PQC4 and ECC1-ECC16, for PGP, SSH, age and composite PQC keys | Challenge code, Button press |
-| **Web and agent derived keys** | `webderivemode` | Keys derived from a label: the [web app](/webcrypt) (age pages and [Password Vault](/vault)) and [age-plugin-onlykey](/age) `--derived` | Challenge code, Button press, None |
+| **Web and agent derived keys** | `webderivemode` | Keys derived from a label: the [web app](/webcrypt) (age pages and [Post-Quantum Vault](/vault)) and [age-plugin-onlykey](/age) `--derived` | Challenge code, Button press, None |
 
 **Button press** is the default for all three. OnlyKey writes it when the key is new or has been factory reset, before you set a PIN.
 
@@ -56,7 +56,7 @@ Webcrypt Access controls what the OnlyKey web app may do with your OnlyKey, thro
 | Setting in the OnlyKey App | onlykey-cli | The web app can use |
 | --- | --- | --- |
 | **Stored and derived keys** | `webcryptpolicy 1` | Keys stored on the OnlyKey (PGP, including composite PQC keys) and derived keys. This is the default. |
-| **Derived keys only** | `webcryptpolicy 0` | Derived keys only: age pages and the Password Vault. Stored PGP keys stay out of its reach. |
+| **Derived keys only** | `webcryptpolicy 0` | Derived keys only: age pages and the Post-Quantum Vault. Stored PGP keys stay out of its reach. |
 | **Off - the web app cannot reach this key** | `webcryptpolicy 2` | Nothing, derived keys included. |
 
 - Only [apps.onlykey.io](https://apps.onlykey.io) and [apps.crp.to](https://apps.crp.to) can use the OnlyKey FIDO2 extension. The list is built into the firmware and cannot be changed. Other websites cannot use it.

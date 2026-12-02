@@ -27,7 +27,7 @@ The app has eight pages:
 | **Firmware** | Checking for and loading firmware updates |
 | **Preferences** | Device settings, including [User Input Modes and Webcrypt Access](/user-input-modes) (firmware 3.1.0) |
 | **Advanced** | Raw ECC and HMAC keys, and legacy Yubico OTP settings |
-| **Tools** | Links to the [web app](/webcrypt), the [Password Vault](/vault) and OnlyKey Agent, and app updates |
+| **Tools** | Links to the [web app](/webcrypt), the [Post-Quantum Vault](/vault) and OnlyKey Agent, and app updates |
 
 *The app is required on all systems where Google Authenticator (TOTP) is used, because it sets the OnlyKey's clock. You can also set the clock in the [web app](/webcrypt#pages).*
 
@@ -110,7 +110,7 @@ On macOS, the first time the app checks for a login item left by an older versio
 
 ## Tools {#tools}
 
-The **Tools** page opens the [web app](/webcrypt) at apps.onlykey.io: encrypt and decrypt messages and files, and the [Password Vault](/vault). For an OnlyKey on firmware 3.0.4 or older, use [apps.crp.to](https://apps.crp.to) instead.
+The **Tools** page opens the [web app](/webcrypt) at apps.onlykey.io: encrypt and decrypt messages and files, and the [Post-Quantum Vault](/vault). For an OnlyKey on firmware 3.0.4 or older, use [apps.crp.to](https://apps.crp.to) instead.
 
 It also links to [OnlyKey Agent](/onlykey-agent) for OpenPGP, SSH, Git signing and [age](/age).
 

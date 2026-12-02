@@ -1,16 +1,18 @@
 ---
-title: Password Vault
-description: Keep passwords, API keys and other secrets in your browser, each encrypted to a post-quantum key on your OnlyKey. Requires firmware 3.1.0.
+title: Post-Quantum Vault
+description: A vault for humans and AI agents. Keep passwords, API keys and other secrets in your browser, each encrypted to a post-quantum key on your OnlyKey. Requires firmware 3.1.0.
 slug: vault
 last_updated: Nov, 25, 2026
-keywords: OnlyKey, vault, password vault, secrets, age, X-Wing, post-quantum, web app
+keywords: OnlyKey, vault, post-quantum vault, password vault, AI agents, secrets, age, X-Wing, post-quantum, web app
 ---
 
-# Password Vault
+# Post-Quantum Vault
 
-The Password Vault at [apps.onlykey.io/app/vault](https://apps.onlykey.io/app/vault) keeps passwords, API keys and other secrets in your browser. Each secret is encrypted to its own post-quantum key on your OnlyKey, so reading it needs your OnlyKey, and the vault stores nothing your browser could read on its own.
+The Post-Quantum Vault at [apps.onlykey.io/app/vault](https://apps.onlykey.io/app/vault) keeps passwords, API keys and other secrets in your browser. Each secret is encrypted to its own post-quantum key on your OnlyKey, so reading it needs your OnlyKey, and the vault stores nothing your browser could read on its own.
 
-You can also open it from the OnlyKey App: **Tools › Password Vault**.
+It is a vault for humans and AI agents. You use it in the browser. A script or AI agent can ask for a secret [from the command line](#command-line), and by default it opens only when you press a button on your OnlyKey.
+
+You can also open it from the OnlyKey App: **Tools › Post-Quantum Vault**.
 
 :::note
 **Requirements:** OnlyKey firmware 3.1.0 or later ([Upgrade Guide](/upgradeguide)), and [Webcrypt Access](/user-input-modes#webcrypt-access) set to anything but **Off**. The vault uses derived keys only, so **Derived keys only** works.
