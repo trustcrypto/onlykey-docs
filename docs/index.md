@@ -8,7 +8,7 @@ keywords: homepage
 ## Get Started With OnlyKey
 
 :::note
-**OnlyKey firmware 3.1.0 is available**, with post-quantum keys, [age](/age) file encryption, a [Post-Quantum Vault](/vault) and a new web app at [apps.onlykey.io](https://apps.onlykey.io). Back up your OnlyKey first, then follow the [Upgrade Guide](/upgradeguide).
+**OnlyKey firmware 3.1.1 is available**, a fix release for 3.1.0, which brought post-quantum keys, [age](/age) file encryption, a [Post-Quantum Vault](/vault) and a new web app at [apps.onlykey.io](https://apps.onlykey.io). Back up your OnlyKey first, then follow the [Upgrade Guide](/upgradeguide).
 :::
 
 ::: grids
