@@ -1,12 +1,12 @@
 ---
 title: Upgrade Guide
-description: Follow this guide to upgrade OnlyKey to firmware 3.1.0 and the OnlyKey App 6.0.0
+description: Follow this guide to upgrade OnlyKey to firmware 3.1.1 and the OnlyKey App 6.0.0
 slug: upgradeguide
-last_updated: Nov, 13, 2026
-keywords: OnlyKey, Firmware, Upgrade, 3.1.0
+last_updated: Dec, 9, 2026
+keywords: OnlyKey, Firmware, Upgrade, 3.1.1, 3.1.0
 ---
 
-OnlyKey firmware 3.1.0 is now available, together with OnlyKey App 6.0.0, python-onlykey 1.3.1, onlykey-agent 1.1.17 and the new web app at [apps.onlykey.io](https://apps.onlykey.io). This guide walks through the upgrade step by step.
+OnlyKey firmware 3.1.1 is now available. It is a fix release for 3.1.0. If you are coming from 3.0.4 or older, it also brings everything that is new in 3.1.0, which works together with OnlyKey App 6.0.0, python-onlykey 1.3.2, onlykey-agent 1.1.17 and the web app at [apps.onlykey.io](https://apps.onlykey.io). This guide walks through the upgrade step by step.
 
 :::warning "⚠️ Back up first"
 **Create a backup of your OnlyKey before you upgrade, and keep your backup key or passphrase where you can find it.** If anything goes wrong during the upgrade, the backup is how you get your slots and keys back.
@@ -17,6 +17,13 @@ OnlyKey firmware 3.1.0 is now available, together with OnlyKey App 6.0.0, python
 :::
 
 ## Why Upgrade?
+
+### Fixed in 3.1.1
+
+- **HMAC challenge-response keys can be set again.** On 3.1.0, setting HMAC1 or HMAC2 from the OnlyKey App or onlykey-cli was refused with "Error cannot set key in reserved slot". In the OnlyKey App, set them under Advanced → Add Private Key (type HMACSHA1, slot HMAC 1 or HMAC 2) in config mode.
+- **PIN entry and button presses are no longer slow or missed** when no OnlyKey app is running, including after the inactivity lock.
+
+### New in 3.1.0 (if you are on 3.0.4 or older)
 
 **This release includes security fixes. We recommend that all OnlyKey users update.**
 
@@ -35,12 +42,14 @@ It also adds new features:
 :::note
 Please read these before upgrading:
 
-- **Web app:** firmware 3.1.0 uses [apps.onlykey.io](https://apps.onlykey.io). OnlyKeys on firmware 3.0.4 or older keep using apps.crp.to.
+- **Already on 3.1.0?** Upgrading to 3.1.1 keeps your slots, keys and settings. Back up first anyway.
+- **KeePassXC:** challenge-response databases keep working after the upgrade. You do not need to remove challenge-response from your database first; the HMAC keys and their responses are the same on 3.0.4 and 3.1.1.
+- **Web app:** firmware 3.1.0 and later uses [apps.onlykey.io](https://apps.onlykey.io). OnlyKeys on firmware 3.0.4 or older keep using apps.crp.to.
 - **One firmware edition:** the International Travel Edition has been removed in 3.1.0.
 - **Second profile:** plausible deniability can no longer be set up; a second profile is encrypted with its own PIN. An OnlyKey that already uses plausible deniability keeps working after the upgrade.
 - **OnlyKey and OnlyKey DUO** use the same firmware file.
 - **SSH/GPG derived keys** created with onlykey-agent stay the same after the upgrade.
-- **python-onlykey 1.3.1** (onlykey-cli) needs Python 3.10 or newer.
+- **python-onlykey 1.3.2** (onlykey-cli) needs Python 3.10 or newer. Version 1.3.2 also fixes `onlykey-cli setkey HMAC1 h`, which failed in 1.3.1.
 :::
 
 :::warning "⚠️ Warning"
@@ -83,18 +92,22 @@ There is a tab named Firmware in the app. This is used to load the latest firmwa
 
 ![](/assets/newfeature2.png)
 
-- Download <a href="https://github.com/trustcrypto/OnlyKey-Firmware/releases/download/v3.1.0-prod/Signed_OnlyKey_3_1_0_STD.txt" target="_blank" download="Signed_OnlyKey_3_1_0_STD.txt">OnlyKey firmware 3.1.0</a>
+- Download <a href="https://github.com/trustcrypto/OnlyKey-Firmware/releases/download/v3.1.1-prod/Signed_OnlyKey_3_1_1_STD.txt" target="_blank" download="Signed_OnlyKey_3_1_1_STD.txt">OnlyKey firmware 3.1.1</a>
 - Go to the Firmware tab in the app
 - Follow the instructions in the app to load the firmware
 
 :::note
-You can ensure the integrity of your downloaded file by verifying the checksum. <br>Signed_OnlyKey_3_1_0_STD.txt SHA 256 checksum:<br>
-b391eab93a4e3faed9d2969cc279694a90d4a1063126fb4b2f3d12908a69ed4a
+You can ensure the integrity of your downloaded file by verifying the checksum. <br>Signed_OnlyKey_3_1_1_STD.txt SHA 256 checksum:<br>
+b29ba3c08731944d05a0521f3069b65ae154793fa7be5fea489aa9d046948947
 :::
 
-For more information on this release see the [OnlyKey firmware 3.1.0 release notes](https://github.com/trustcrypto/OnlyKey-Firmware/releases/tag/v3.1.0-prod).
+For more information on this release see the [OnlyKey firmware 3.1.1 release notes](https://github.com/trustcrypto/OnlyKey-Firmware/releases/tag/v3.1.1-prod) and, for the features that came with 3.1.0, the [3.1.0 release notes](https://github.com/trustcrypto/OnlyKey-Firmware/releases/tag/v3.1.0-prod).
 
 <!---
+Previous release (3.1.0):
+- Download [OnlyKey firmware 3.1.0](https://github.com/trustcrypto/OnlyKey-Firmware/releases/download/v3.1.0-prod/Signed_OnlyKey_3_1_0_STD.txt)
+- Signed_OnlyKey_3_1_0_STD.txt SHA 256 checksum: b391eab93a4e3faed9d2969cc279694a90d4a1063126fb4b2f3d12908a69ed4a
+
 Previous release (3.0.4):
 - Download [OnlyKey Standard Edition firmware](https://github.com/trustcrypto/OnlyKey-Firmware/releases/download/v3.0.4-prod/Signed_OnlyKey_3_0_4_STD.txt)
 - Signed_OnlyKey_3_0_4_STD.txt SHA 256 checksum: f895100a2f828b66ec5335fd676ef659daf87d51bfeecca5fb8bf9b7c8e259bd
