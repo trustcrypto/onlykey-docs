@@ -58,7 +58,6 @@ module.exports = defineConfig({
         { title: 'Qubes OS with OnlyKey', path: '/qubes' },
         { title: 'Full-Disk Encryption with OnlyKey', path: '/full-disk-encryption' },
         { title: 'OpenSSH With OnlyKey', path: '/openssh' },
-        { title: 'KeepassXC Upgrade Guide', path: '/keepassxc-upgrade' },
         { title: 'Windows Subsystem for Linux (WSL)', path: '/wsl' },
       ],
     },

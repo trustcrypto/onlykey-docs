@@ -28,7 +28,7 @@ const SITE = process.argv[2] || 'site';
 const LEGACY_ALIASES = {
   internationaledition: 'ite/',
   vitrualmachines: 'virtualmachines/',
-  'keepassxc-2-1-0': 'keepassxc-upgrade/',
+  'keepassxc-2-1-0': 'usersguide/#keepassxc',
   // docs.crp.to-era quickstart pages, now sections of the agent page.
   gpgagentquickstart: 'onlykey-agent/#gpg-agent-quickstart-guide',
   sshagentquickstart: 'onlykey-agent/#ssh-agent-quickstart-guide',
@@ -38,11 +38,12 @@ const LEGACY_ALIASES = {
   appfaq: 'linux/#udev-rule',
   // Archived pages (see archive/README.md).
   legacyupgradeguide: 'upgradeguide/',
+  'keepassxc-upgrade': 'usersguide/#keepassxc',
 };
 
 // Archived pages also had an extensionless URL on the docmd site
 // (/<slug>/), so they get a stub at site/<slug>/index.html as well.
-const ARCHIVED = ['legacyupgradeguide'];
+const ARCHIVED = ['legacyupgradeguide', 'keepassxc-upgrade'];
 
 function stub(target, href = target) {
   // href: where the browser goes (relative to the stub); target: canonical path.
