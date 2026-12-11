@@ -2,7 +2,7 @@
 title: age with OnlyKey
 description: Encrypt and decrypt files with age, rage and typage using a post-quantum X-Wing key on your OnlyKey - derived from a label or stored on the device.
 slug: age
-last_updated: Nov, 25, 2026
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, age, rage, typage, post-quantum, X-Wing, ML-KEM, age-plugin-onlykey
 ---
 
@@ -45,6 +45,8 @@ $ pip3 install "cryptography<49"
 $ pip3 install "onlykey[age]"
 ```
 :::
+
+**Without Python (Windows and Linux):** python-onlykey 1.3.2 also comes as stand-alone executables that include `age-plugin-onlykey` ([Windows zip](https://github.com/trustcrypto/python-onlykey/releases/download/v1.3.2/onlykey-cli-1.3.2-windows-x64.zip), [Linux zip](https://github.com/trustcrypto/python-onlykey/releases/download/v1.3.2/onlykey-cli-1.3.2-linux-x64.zip)). Unzip it, keep the file name, and put it in a folder on your PATH.
 
 The plugin must be on your PATH, because age finds it by name. Check with:
 

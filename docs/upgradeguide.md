@@ -6,7 +6,7 @@ last_updated: Dec, 11, 2026
 keywords: OnlyKey, Firmware, Upgrade, 3.1.1, 3.1.0
 ---
 
-OnlyKey firmware 3.1.1 is now available. It is a fix release for 3.1.0. If you are coming from 3.0.4 or older, it also brings everything that is new in 3.1.0, which works together with OnlyKey App 6.0.0, python-onlykey 1.3.2, onlykey-agent 1.1.17 and the web app at [apps.onlykey.io](https://apps.onlykey.io). This guide walks through the upgrade step by step.
+OnlyKey firmware 3.1.1 is now available. It is a fix release for 3.1.0. If you are coming from 3.0.4 or older, it also brings everything that is new in 3.1.0, which works together with OnlyKey App 6.0.0, python-onlykey 1.3.2, onlykey-agent 1.1.18 and the web app at [apps.onlykey.io](https://apps.onlykey.io). This guide walks through the upgrade step by step.
 
 :::warning "⚠️ Back up first"
 **Create a backup of your OnlyKey before you upgrade, and keep your backup key or passphrase where you can find it.** If anything goes wrong during the upgrade, the backup is how you get your slots and keys back.
@@ -49,7 +49,8 @@ Please read these before upgrading:
 - **Second profile:** plausible deniability can no longer be set up; a second profile is encrypted with its own PIN. An OnlyKey that already uses plausible deniability keeps working after the upgrade.
 - **OnlyKey and OnlyKey DUO** use the same firmware file.
 - **SSH/GPG derived keys** created with onlykey-agent stay the same after the upgrade.
-- **python-onlykey 1.3.2** (onlykey-cli) needs Python 3.10 or newer. Version 1.3.2 also fixes `onlykey-cli setkey HMAC1 h`, which failed in 1.3.1.
+- **python-onlykey 1.3.2** (onlykey-cli) needs Python 3.10 or newer. Version 1.3.2 also fixes `onlykey-cli setkey HMAC1 h`, which failed in 1.3.1, and onlykey-agent on an OnlyKey DUO. On Windows and Linux there is also a [stand-alone onlykey-cli](/command-line#installation) that needs no Python.
+- **onlykey-agent 1.1.18** shows the right challenge code on an OnlyKey DUO. Upgrade with `pip3 install --upgrade onlykey onlykey-agent`.
 :::
 
 :::warning "⚠️ Warning"
@@ -65,7 +66,7 @@ If your OnlyKey has firmware v0.2-beta.8 or earlier you must back up OnlyKey bef
 :::
 
 :::callout
-**Step 2.** **Install OnlyKey App 6.0.0** - Download it from the [OnlyKey App releases](https://github.com/trustcrypto/OnlyKey-App/releases/latest) or follow the instructions [here](/usersguide#app-desktop).
+**Step 2.** **Install OnlyKey App 6.0.0** - Download it from the [OnlyKey App releases](https://github.com/trustcrypto/OnlyKey-App/releases/tag/v6.0.0) or follow the instructions [here](/usersguide#app-desktop).
 
 **macOS, if your previous OnlyKey App was set to open at login:** after installing 6.0.0, open System Settings → General → Login Items & Extensions. Under **Open at Login**, select the old "OnlyKey App" entry and click **–** to remove it. Otherwise the old entry can open the app full screen when you log in. To start the new app at login, turn the option on again in the OnlyKey App.
 :::

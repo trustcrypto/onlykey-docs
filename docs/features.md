@@ -2,7 +2,7 @@
 title: OnlyKey Features
 description: Detailed information on OnlyKey Features
 slug: features
-last_updated: Nov, 25, 2026
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, Features
 ---
 
@@ -63,7 +63,7 @@ Using OnlyKey makes OpenPGP easier than ever.
 
 Keys are loaded using the OnlyKey App. Step by step directions for generating and loading keys are provided in the User's Guide here:
 
-*   [Generate keys](/importpgp#generating-keys) using Keybase
+*   [Generate keys](/importpgp#generating-keys) with Proton Mail, GnuPG or Keybase
 *   [Load keys](/importpgp#loading-keys) onto OnlyKey
 
 ### POST-QUANTUM ENCRYPTION {#post-quantum}

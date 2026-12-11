@@ -1,9 +1,9 @@
 ---
-title: Using OnlyKey with Windows Active Directory and Azure AD
-description: How to use OnlyKey with Windows Active Directory and Azure AD for 2-factor Authentication and Protection from Ransomware
+title: Using OnlyKey with Windows Active Directory and Microsoft Entra ID
+description: How to use OnlyKey with Windows Active Directory and Microsoft Entra ID (Azure AD) for 2-factor Authentication and Protection from Ransomware
 slug: activedirectory
-last_updated: June, 24, 2021
-keywords: OnlyKey, Azure, Active Directory, Windows
+last_updated: Dec, 11, 2026
+keywords: OnlyKey, Azure, Entra ID, Active Directory, Windows
 ---
 
 ## Windows Active Directory Support
@@ -31,19 +31,21 @@ Why Authlite instead of one of the other solutions?
 - Authlite does not require contact with external service, works offline, and only requires install of software on domain controller
 - Like OnlyKey, Authlite is a one-time cost per user
 
-### Azure Active Directory (AAD)
+### Microsoft Entra ID (formerly Azure Active Directory) {#azure-ad}
 
-This is a cloud Active Directory model where there is not a direct network connection between Windows workstations and a server but rather an internet connection to remote Azure AD. Windows does support a built-in feature for 2-factor authentication via the Microsoft Authenticator app and physical security keys. OnlyKey is compliant and supported as a physical security key on Azure AD.
+This is a cloud directory model where there is not a direct network connection between Windows workstations and a server but rather an internet connection to Microsoft Entra ID (called Azure AD until 2023). Entra ID supports two-factor and passwordless sign-in with the Microsoft Authenticator app and with physical security keys (passkeys, FIDO2). OnlyKey is supported as a FIDO2 security key in Entra ID.
 
-To deploy security keys on Azure AD some configuration is required:
+To deploy security keys in Entra ID some configuration is required:
 
 1) First identify which users will be permitted to authenticate via the Microsoft Authenticator app and which users will be required to log in via physical security key. A model that works well for most organizations is to permit Microsoft Authenticator app to be used for most unprivileged users and to require a physical security key for administrators.
 
-2) Once the target user group has been created go to Azure AD Security settings -> Authentication methods and create an Authentication method policy
+2) Once the target user group has been created, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) and go to **Protection › Authentication methods › Policies › Passkey (FIDO2)**. Enable it for the target group.
 
-![Azure AD Authentication methods](/assets/authentication.png)
+3) To allow only certain security keys, on the **Configure** tab turn on **Enforce key restrictions**, choose **Allow**, and add OnlyKey's AAGUIDs. OnlyKey reports one of two AAGUIDs depending on the hardware, so add both:
+- `998f358b-2dd2-4cbe-a43a-e8107438dfb3`
+- `79d699df-0191-4b10-b903-5467e7ce8231`
 
-3) Select "Add AAGUID" under "Restrict specific keys" and add OnlyKey's AAGUID `998f358b-2dd2-4cbe-a43a-e8107438dfb3`
+See Microsoft's guide, [Enable passkeys (FIDO2) for your organization](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-enable-passkey-fido2), for the current steps.
 
 ## Threat Models Mitigated with OnlyKey Protected Windows Accounts
 

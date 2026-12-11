@@ -1,8 +1,8 @@
 ---
 title: OnlyKey SSH/GPG agent
-description: Using OnlyKey as hardware SSH and GnuPG agent on Linux, macOS and Windows. onlykey-agent 1.1.17.
+description: Using OnlyKey as hardware SSH and GnuPG agent on Linux, macOS and Windows. onlykey-agent 1.1.18.
 slug: onlykey-agent
-last_updated: Nov, 25, 2026
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, Agent
 ---
 
@@ -27,9 +27,13 @@ Example shows import (-i) of an existing OpenPGP public key (eccpub.asc) to GnuP
 
 ![](/assets/pass.gif)
 
-## What's new in onlykey-agent 1.1.17 {#whats-new}
+## What's new in onlykey-agent 1.1.17 and 1.1.18 {#whats-new}
 
-onlykey-agent 1.1.17 (with lib-agent 1.0.9) is the release for OnlyKey firmware 3.1.0. It needs Python 3.10 or newer.
+onlykey-agent 1.1.18 (with lib-agent 1.0.10) is the current release. It needs Python 3.10 or newer.
+
+**1.1.18:** on an OnlyKey DUO in challenge-code mode, the agent now shows a code made of the DUO's buttons 1-3. Earlier versions could show digits for the six-button OnlyKey. If GPG decryption or SSH fails on a DUO with firmware 3.1.0, also upgrade python-onlykey to 1.3.2 (`pip3 install --upgrade onlykey`).
+
+**1.1.17** (with lib-agent 1.0.9) was the release for OnlyKey firmware 3.1.0:
 
 - **Your existing keys do not change.** Derived SSH and GPG keys still use the original derivation by default.
 - **Derivation v2 (opt-in):** `--skey derived-v2` / `--dkey derived-v2` gives a new set of keys from a stronger (HKDF) derivation. Needs firmware 3.1.0. See [Derivation v2](#derived-v2).
@@ -144,7 +148,7 @@ $ onlykey-agent identity@myhost -- scp -P 8022 /path/somefile.txt 192.168.56.195
 
 #### Access remote Git/Mercurial repositories
 Export your public key and register it in your repository web interface
-(e.g. [GitHub](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/)):
+(e.g. [GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)):
 ```
 $ onlykey-agent git@github.com > ~/.ssh/github.pub
 ```
@@ -354,15 +358,11 @@ By default, when set to "Slot: Auto Load" in the OnlyKey app, OpenPGP or OpenSSH
 - RSA Decryption key (GPG) in slot RSA1
 - RSA Signing key (SSH/GPG) in slot RSA2
 - ECC (NIST256P1 and X25519) Decryption key (GPG) in slot ECC1
-- ECC (NIST256P1 and X25519) Signing key (SSH/GPG) slot ECC2
+- ECC (NIST256P1 and X25519) Signing key (GPG) slot ECC2 (for an ECC OpenSSH key, see the note under [Load Existing OpenSSH Private Key](#load-existing-openssh-private-key-stored-keys))
 
-Advanced users may load and use keys in any of the 4 RSA slots, and 16 ECC slots. For example, to set an ECC key in ECC4 and ECC5 :
+onlykey-agent can only sign with a key that is marked as a signature key, and decrypt with a key marked as a decryption key. OnlyKey App 6.0.0 marks keys only when **Slot** is **Auto Load**, using the slots above. If you choose another slot, the app loads the key without marking it, so use Auto Load for keys you want to use with onlykey-agent. (OnlyKey App 5.x had **Signature key** and **Decryption key** checkboxes for this; keys you marked with it stay marked.)
 
-![](/assets/pgp-load1.png)
-
-![](/assets/pgp-load2.png)
-
-Then to use the stored keys the -sk (signing key) and -dk (decryption key) flags are used like this:
+Keys loaded in other slots, for example ECC4 and ECC5 with an older app, are used with the -sk (signing key) and -dk (decryption key) flags like this:
 
 ```
 $ onlykey-gpg init "Bob Smith <bob@protonmail.com>" -sk ECC5 -dk ECC4 -i publickey.bob@protonmail.com.asc
@@ -437,7 +437,7 @@ onlykey-agent's SSH and GPG commands use classic keys: derived keys, and stored 
 
 ### For developers: the composite PQC module {#pqc-module}
 
-lib-agent 1.0.9 includes `libagent.device.onlykey_pqc`, a Python module that performs complete RFC 9980 operations with a composite key on the OnlyKey. The OnlyKey does each half: the Ed25519 and ML-DSA-65 signatures, and the X25519 and ML-KEM-768 decapsulations. The module does the OpenPGP part on the computer. It joins the two signatures, and combines the two shared secrets with the RFC 9980 key combiner and an AES key unwrap to recover a message's session key. onlykey-agent itself does not call it.
+lib-agent 1.0.9 and later include `libagent.device.onlykey_pqc`, a Python module that performs complete RFC 9980 operations with a composite key on the OnlyKey. The OnlyKey does each half: the Ed25519 and ML-DSA-65 signatures, and the X25519 and ML-KEM-768 decapsulations. The module does the OpenPGP part on the computer. It joins the two signatures, and combines the two shared secrets with the RFC 9980 key combiner and an AES key unwrap to recover a message's session key. onlykey-agent itself does not call it.
 
 | Function | Returns |
 | --- | --- |
@@ -763,9 +763,11 @@ For the SSH Agent you can [load existing OpenPGP](/importpgp) keys or existing O
 - Enter Passphrase if one is required
 - Put OnlyKey into config mode and select 'Save to OnlyKey'
 
-By default this loads your RSA OpenSSH key into RSA2 or your ECC OpenSSH key into slot ECC2. To specify a custom slot change 'Slot:' from 'Auto Load' to desired slot number, check 'Signature key' box, click 'Save to OnlyKey':
+With **Slot** set to **Auto Load**, this loads your RSA OpenSSH key into RSA2, marked as a signature key. Keep **Auto Load**: OnlyKey App 6.0.0 does not mark a key loaded into another slot as a signature key, and onlykey-agent cannot sign with an unmarked key.
 
-![](/assets/load-openssh.png)
+:::note
+OnlyKey App 6.0.0 loads an ECC OpenSSH key (Ed25519 or ECDSA) into ECC1 without marking it as a signature key, so onlykey-agent cannot use it from there. Until an app update fixes this, use an RSA OpenSSH key, an OpenPGP key (Auto Load puts its signing key in ECC2), or onlykey-agent's [derived keys](#ssh-agent-quickstart-guide).
+:::
 
 Then to export your public key from OnlyKey:
 

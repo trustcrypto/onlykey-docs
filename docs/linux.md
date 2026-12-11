@@ -2,7 +2,7 @@
 title: Using OnlyKey with Linux
 description: Guide for using OnlyKey on Linux and creating a UDEV rule for OnlyKey.
 slug: linux
-last_updated: Oct, 16, 2020
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, Linux, udev
 ---
 
@@ -12,7 +12,7 @@ keywords: OnlyKey, Linux, udev
 
 Linux requires a UDEV rule in order for non-root users to be able to communicate with USB devices. Installing the [OnlyKey App .deb](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_amd64.deb) will also install the UDEV rule automatically or to install manually:
 
-- Go to [https://github.com/trustcrypto/trustcrypto.github.io/blob/master/49-onlykey.rules](https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/pages/49-onlykey.rules) and download or create a copy of the file named `49-onlykey.rules` into the Linux directory: `/etc/udev/rules.d/`.
+- Go to [49-onlykey.rules](https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/pages/49-onlykey.rules) and download or create a copy of the file named `49-onlykey.rules` into the Linux directory: `/etc/udev/rules.d/`.
 
 - Use the command `udevadm control --reload-rules && udevadm trigger` or restart system for changes to take effect
 
@@ -30,16 +30,22 @@ For Debian user's install the DEB below.
 
 [**Linux**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_amd64.deb)
 
-For other Linux users you may install the OnlyKey app via [snapcraft](https://snapcraft.io/onlykey-app)
+For other distributions, install the Flatpak, [OnlyKey_6.0.0_x86_64.flatpak](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_x86_64.flatpak). It is a bundle file attached to the release (it is not on Flathub), and needs Flatpak installed:
 
 ```
-$ snap install --beta --devmode onlykey-app
+$ flatpak install --user OnlyKey_6.0.0_x86_64.flatpak
+$ flatpak run to.crp.OnlyKey
 ```
 
-At time of writing, an issue is open with snapcraft to allow USB permissions, this requires manual approval from snapcraft. Once this is complete the app can be installed without dev-mode. Additional alternatives are mentioned below:
+SHA-256 checksum: `164cf2b629a123a63d05fabcb0c89398ece4217681aca73f3877babfdfe64e12`
 
-:::warning "⚠️ Chrome App Deprecated"
-The OnlyKey app was previously also available as a Chrome app for Brave/Chromium browsers, but Google has ended support for Chrome Apps, so this option is no longer available. Use one of the methods above (`.deb` or snapcraft) or the **Extract and run directly** method below instead.
+A Flatpak cannot install udev rules, so do [Step 1](#udev-rule) first. The in-app updater is off in the Flatpak; to update, install the newer bundle the same way.
+
+:::warning "⚠️ Chrome App and snap"
+The OnlyKey app was previously also available as a Chrome app for Brave/Chromium browsers, but Google has ended support for Chrome Apps, so this option is no longer available. The older snapcraft package was a beta that needed devmode and is no longer recommended. Use the `.deb`, the Flatpak, or **Extract and run directly** below.
+:::
+
+**Extract and run directly** method below instead.
 :::
 
 **Extract and run directly**
@@ -71,7 +77,7 @@ You may want to also install the OnlyKey CLI app. Follow instructions [here](/co
 This permits additional customizations such as scripting to automatically running commands when OnlyKey is inserted.
 
 - One requirement of TOTP (Time-based One-time Password) is having the correct time. If OnlyKey is used on a system where the OnlyKey app is not running it will display “NOTSET” instead of the OTP code. Because OnlyKey has no battery it requires an app to send it the correct time to be able to generate TOTP codes. If you have OnlyKey command-line utility installed, adding the following to UDEV rule will automatically set the current time on OnlyKey every time you plug it: RUN+="/usr/local/bin/onlykey-cli settime"
-Additonal details are provided in the udev rule here - [https://github.com/trustcrypto/trustcrypto.github.io/blob/master/49-onlykey.rules](https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/pages/49-onlykey.rules)
+Additional details are provided in the udev rule here - [49-onlykey.rules](https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/pages/49-onlykey.rules)
 
 - Another example is provided for OnlyKey to blink blue whenever the udev rule is run. This is useful for visual verification of LUKS disk decryption, additional details available [here](/full-disk-encryption)
 

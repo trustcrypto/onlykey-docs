@@ -52,7 +52,7 @@ If you are having issues that are not addressed in the [OnlyKey User's Guide](/u
 
 **[OnlyKey Desktop App](/app)** is used for setup and configuration of OnlyKey. Supported on Windows, macOS, and Linux.
 
-**[OnlyKey WebCrypt](/webcrypt)** is the OnlyKey web app at [apps.onlykey.io](https://apps.onlykey.io) (apps.crp.to for firmware 3.0.4 and older). It a way to securely use OnlyKey in the browser. The Webcrypt app loads everything necessary to encrypt messages and files directly in the local browser without the need to send messages or files over the Internet. Data between [OnlyKey](https://onlykey.io) and the local browser is end-to-end encrypted. WebCrypt integrates with services like [Keybase](https://keybase.io/) and [Protonmail](https://protonmail.com) to provide OpenPGP encryption and key management everywhere on-the-go. Supports browsers Chrome, Chromium/Brave, and Firefox. Supports Windows, Mac, Linux, Android and iOS.
+**[OnlyKey WebCrypt](/webcrypt)** is the OnlyKey web app at [apps.onlykey.io](https://apps.onlykey.io) (apps.crp.to for firmware 3.0.4 and older). It is a way to securely use OnlyKey in the browser. The Webcrypt app loads everything necessary to encrypt messages and files directly in the local browser without the need to send messages or files over the Internet. Data between [OnlyKey](https://onlykey.io) and the local browser is end-to-end encrypted. WebCrypt integrates with services like [Keybase](https://keybase.io/) and [Proton Mail](https://proton.me/mail) to provide OpenPGP encryption and key management everywhere on-the-go. Supports browsers Chrome, Chromium/Brave, and Firefox. Supports Windows, Mac, Linux, Android and iOS.
 
 **[OnlyKey Agent](/onlykey-agent)** is a hardware-based SSH and GPG agent that allows offline cold storage of your SSH and OpenPGP keys. SSH is a popular remote access tool that is often used by administrators and with OnlyKey remote access can be passwordless by physically pressing OnlyKey button to log in. GPG (or GnuPG) is a versatile OpenPGP tool that provides encryption and signing. Instead of keeping keys on a computer, OnlyKey generates and securely stores your keys off of the computer and you can still easily use SSH and GPG.
 
@@ -74,7 +74,7 @@ The Knowledge Base contains guides and information for using OnlyKey in specific
 
 **[Linux Guide](/linux)** - Guide for using OnlyKey on Linux and creating a UDEV rule for OnlyKey.
 
-**[Windows Active Directory Guide](/activedirectory)** - Follow this guide to use OnlyKey for Windows Active Directory and Azure AD for 2-factor Authentication and Protection from Ransomware.
+**[Windows Active Directory Guide](/activedirectory)** - Follow this guide to use OnlyKey for Windows Active Directory and Microsoft Entra ID (Azure AD) for 2-factor Authentication and Protection from Ransomware.
 
 **[OpenSSH Guide](/openssh)** -  OnlyKey can be used with OpenSSH to provide multi-factor authentication on SSH keys
 

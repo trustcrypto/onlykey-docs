@@ -1,8 +1,8 @@
 ---
 title: OnlyKey Command-Line Utility
-description: The OnlyKey Command-Line Utility (onlykey-cli, python-onlykey 1.3.1) is a command line interface to OnlyKey, including post-quantum keys and the age plugin.
+description: The OnlyKey Command-Line Utility (onlykey-cli, python-onlykey 1.3.2) is a command line interface to OnlyKey, including post-quantum keys and the age plugin.
 slug: command-line
-last_updated: Nov, 25, 2026
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, Command line, onlykey-cli, python-onlykey, age, post-quantum
 ---
 
@@ -11,30 +11,34 @@ keywords: OnlyKey, Command line, onlykey-cli, python-onlykey, age, post-quantum
 OnlyKey-cli - A command line interface to the OnlyKey (Similar functionality to [OnlyKey App](/app)) that can be used for configuration, scripting, and testing.
 
 :::note
-**python-onlykey 1.3.1** is the release for OnlyKey firmware 3.1.0. It needs Python 3.10 or newer and adds:
+**python-onlykey 1.3.2** is the current release, for OnlyKey firmware 3.1.0 and later. It needs Python 3.10 or newer. Version 1.3.1 added:
 
 - [Post-quantum keys](/pqc): ML-KEM-768 and X-Wing key types for `setkey` and `genkey`, composite PQC PGP keys with `loadpqc`, and the `signpqc` and `decryptpqc` device operations
 - [age-plugin-onlykey](/age), with derived and stored X-Wing keys
 - The firmware 3.1.0 settings `storedkeymode`, `derivedkeymode`, `webderivemode` and `webcryptpolicy` ([user input modes](/user-input-modes)), and `capabilities`
 
 `setpqc` and `2ndprofilemode` have been removed: use `loadpqc` (or `setkey PQC1-PQC4 p`) instead of `setpqc`. A second profile is always encrypted with its own PIN.
+
+Version 1.3.2 adds stand-alone `onlykey-cli` and `age-plugin-onlykey` executables for Windows and Linux, fixes `setkey HMAC1 h` (setting HMAC keys on firmware 3.1.0 also needs [firmware 3.1.1](/firmware)), and fixes reading slot labels on an OnlyKey DUO, which broke `getlabels` and onlykey-agent on a DUO.
 :::
 
-## Installation
+## Installation {#installation}
 
 ::: tabs
 == tab Windows
 :::note
-The stand-alone EXE is onlykey-cli 1.2.9. It does not have the firmware 3.1.0 commands (post-quantum keys, age and the new settings); for those, install python-onlykey 1.3.1 with pip as below.
+The stand-alone executables include Python and everything else they need. The PGP key-file commands (`loadkey` with a key file, `loadpqc`) still need [Node.js](https://nodejs.org), as with pip.
 :::
 
-**Stand-alone EXE (no install required)** — download and run the EXE to open OnlyKey CLI interactive mode, or run it directly from the command line:
+**Stand-alone EXE (no install required)** — download [onlykey-cli-1.3.2-windows-x64.zip](https://github.com/trustcrypto/python-onlykey/releases/download/v1.3.2/onlykey-cli-1.3.2-windows-x64.zip) from the [python-onlykey 1.3.2 release](https://github.com/trustcrypto/python-onlykey/releases/tag/v1.3.2) and unzip it. It contains `onlykey-cli.exe` and `age-plugin-onlykey.exe`. Run `onlykey-cli.exe` to open OnlyKey CLI interactive mode, or run it directly from the command line:
 
 ```
 C:\ onlykey-cli.exe getlabels
 ```
 
-[Download the EXE here](https://github.com/trustcrypto/python-onlykey/releases/download/v1.2.9/onlykey-cli.exe)
+To use the [age plugin](/age), put `age-plugin-onlykey.exe` in a folder on your PATH and keep its name.
+
+SHA-256 checksum of onlykey-cli-1.3.2-windows-x64.zip: `47eebb7627c77812ab1dd3da6c90a07fb18008dd59d073fff6b63a09ff298a5d`
 
 **Install with dependencies**
 
@@ -45,7 +49,7 @@ C:\ onlykey-cli.exe getlabels
 pip3 install hidapi==0.9.0 onlykey
 ```
 
-You should see a message showing where the executable is installed. This is usually `c:\python39\scripts\onlykey-cli.exe`
+You should see a message showing where the executable is installed. This is usually in the `Scripts` folder of your Python installation, for example `C:\Python312\Scripts\onlykey-cli.exe`
 == tab macOS
 Python 3.10 or newer and pip3 are required. To set up a Python environment on macOS we recommend Anaconda: [https://www.anaconda.com/download/#macos](https://www.anaconda.com/download/#macos)
 
@@ -126,8 +130,11 @@ $ sudo cp 49-onlykey.rules /etc/udev/rules.d/
 $ sudo udevadm control --reload-rules && udevadm trigger
 ```
 
+#### Stand-alone executable (x86_64)
+Download [onlykey-cli-1.3.2-linux-x64.zip](https://github.com/trustcrypto/python-onlykey/releases/download/v1.3.2/onlykey-cli-1.3.2-linux-x64.zip) from the [python-onlykey 1.3.2 release](https://github.com/trustcrypto/python-onlykey/releases/tag/v1.3.2), unzip it, and run `./onlykey-cli` from a terminal. It also contains `age-plugin-onlykey`; keep that name so age can find it on PATH. The udev rule is still required. SHA-256 checksum: `7f3047c940745becd9073de069474c2379fb89bef0dc3342d0d381465dfc5dde`
+
 #### FreeBSD
-See the forum thread [here](https://groups.google.com/d/msg/onlykey/CEYwdXjB508/MCe14p0gAwAJ).
+FreeBSD is not tested with current releases. Ask on the [OnlyKey forum](https://forum.onlykey.io) for help.
 :::
 
 ### age plugin {#install-age}
@@ -450,7 +457,7 @@ Or you can run commands in an interactive shell like this:
 
 ```
 $ onlykey-cli
-OnlyKey CLI v1.3.1
+OnlyKey CLI v1.3.2
 Press the right arrow to insert the suggestion.
 Press Control-C to retry. Control-D to exit.
 

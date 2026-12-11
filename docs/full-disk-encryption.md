@@ -2,13 +2,13 @@
 title: Using OnlyKey for Full-Disk Encryption and Head-less Server
 description: How to use OnlyKey for full-disk encryption
 slug: full-disk-encryption
-last_updated: May, 17, 2020
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, server, head-less, authentication, FDE, full-disk encryption
 ---
 
 ## Full-Disk Encryption
 
-OnlyKey may be used to store a long random password (up to 56 characters long) that is ideal for full-disk encryption. As OnlyKey is detected as a regular USB keyboard this method of full-disk encryption password entry works on all devices and operating sytems.
+OnlyKey may be used to store a long random password (up to 56 characters long) that is ideal for full-disk encryption. As OnlyKey is detected as a regular USB keyboard this method of full-disk encryption password entry works on all devices and operating systems.
 
 ### Windows Bitlocker
 
@@ -16,7 +16,13 @@ OnlyKey may be used to enter passphrase/PIN to unlock Bitlocker encrypted drives
 
 ### LUKS
 
-OnlyKey may be used to enter passphrase to unlock LUKS encrypted drives. Additionally, by using the FIDO2 features of OnlyKey this may be used to implement LUKS 2-factor authentication with open source solutions such as [fido2luks](https://github.com/shimunn/fido2luks).
+OnlyKey may be used to enter passphrase to unlock LUKS encrypted drives. Additionally, LUKS2 volumes can be unlocked with the FIDO2 features of OnlyKey using `systemd-cryptenroll`, which is built into systemd 248 and later:
+
+```
+$ sudo systemd-cryptenroll --fido2-device=auto /dev/sdX
+```
+
+Then add `fido2-device=auto` to the volume's options in `/etc/crypttab`. See the [systemd-cryptenroll manual](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html) for details.
 
 ### Other
 
@@ -32,6 +38,6 @@ OnlyKey helps is several ways:
   - Sending the client the password securely may be an issue. If the password is intercepted by a hacker it may be used to access the server. On the other hand, the OnlyKey PIN is only usable by a hacker if they also have access to the physical OnlyKey device.
   - The client may decide to write the password down or store it insecurely, with OnlyKey there is no password to write down.
   - The client may become frustrated typing that long of a password. OnlyKey automatically types the password at the push of a button which adds convenience without compromise of security.
-  - OnlyKey gives visible feedback to the user when FDE login is successful on Linux systems by using custom UDEV rule [here](https://docs.crp.to/49-onlykey-blink.rules) which makes OnlyKey blink blue after login success.
+  - OnlyKey gives visible feedback to the user when FDE login is successful on Linux systems by using custom UDEV rule [here](https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/pages/49-onlykey-blink.rules) which makes OnlyKey blink blue after login success.
 
 

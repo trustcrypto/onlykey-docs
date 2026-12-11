@@ -69,7 +69,7 @@ OnlyKey App 6.0.0, signed by CryptoTrust LLC.
 
 OnlyKey App 6.0.0 for Debian and Ubuntu (amd64). The .deb also installs the OnlyKey UDEV rule.
 
-If a UDEV rule has not been created previously, follow the instructions [here](/linux). The OnlyKey app may also be installed via snapcraft - [Linux Guide](/linux).
+If a UDEV rule has not been created previously, follow the instructions [here](/linux). For other Linux distributions there is also a Flatpak, [OnlyKey_6.0.0_x86_64.flatpak](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_x86_64.flatpak); see the [Linux Guide](/linux#install-app).
 :::
 
 :::callout
@@ -77,7 +77,7 @@ If a UDEV rule has not been created previously, follow the instructions [here](/
 :::
 
 :::tip "💡 Pro Tip"
-You can ensure the integrity of your downloaded file by verifying the checksum. <br>macOS (OnlyKey_6.0.0.dmg) SHA 256 CHECKSUM: 4a3d6ed88039cc97b7a1b328d1ee3da9ada06832b4b29a69159be29ef7a003f4<br>Windows (OnlyKey_6.0.0.exe) SHA 256 CHECKSUM: b746adca98d0fd90e79f40a42159eb504f77bef274c7ff5f5d905a763e7eca6b<br>Linux (OnlyKey_6.0.0_amd64.deb) SHA 256 CHECKSUM: e3b0b6ae44c6a05d666e036fb9ee21e0633333865273c8c148f8808ee0a0926f<br>The Linux .deb is also signed with GPG: download [OnlyKey_6.0.0_amd64.deb.sig](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_amd64.deb.sig) and run `gpg --verify OnlyKey_6.0.0_amd64.deb.sig OnlyKey_6.0.0_amd64.deb`.<br> [ **Linux App GPG Public Key**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.3.0/CryptoTrust_LLC_pub.asc) A1D6 4A3B 496C B0F3 6E12 B46F 9A9F 520D 44EA 53D1<br>Release notes and all files: [OnlyKey App 6.0.0](https://github.com/trustcrypto/OnlyKey-App/releases/tag/v6.0.0)
+You can ensure the integrity of your downloaded file by verifying the checksum. <br>macOS (OnlyKey_6.0.0.dmg) SHA 256 CHECKSUM: 4a3d6ed88039cc97b7a1b328d1ee3da9ada06832b4b29a69159be29ef7a003f4<br>Windows (OnlyKey_6.0.0.exe) SHA 256 CHECKSUM: b746adca98d0fd90e79f40a42159eb504f77bef274c7ff5f5d905a763e7eca6b<br>Linux (OnlyKey_6.0.0_amd64.deb) SHA 256 CHECKSUM: e3b0b6ae44c6a05d666e036fb9ee21e0633333865273c8c148f8808ee0a0926f<br>Linux Flatpak (OnlyKey_6.0.0_x86_64.flatpak) SHA 256 CHECKSUM: 164cf2b629a123a63d05fabcb0c89398ece4217681aca73f3877babfdfe64e12<br>The Linux .deb is also signed with GPG: download [OnlyKey_6.0.0_amd64.deb.sig](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_amd64.deb.sig) and run `gpg --verify OnlyKey_6.0.0_amd64.deb.sig OnlyKey_6.0.0_amd64.deb`.<br> [ **Linux App GPG Public Key**](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.3.0/CryptoTrust_LLC_pub.asc) A1D6 4A3B 496C B0F3 6E12 B46F 9A9F 520D 44EA 53D1<br>Release notes and all files: [OnlyKey App 6.0.0](https://github.com/trustcrypto/OnlyKey-App/releases/tag/v6.0.0)
 :::
 
 :::tip "💡 Pro Tip"
@@ -393,11 +393,7 @@ There are many websites that allow you to generate a secure random password and 
 
 #### Generate Strong Password via Browser Extension {#generate-strong-password-via-browser-extension}
 
-Install a browser extension by selecting add to Chrome the same way that you installed the OnlyKey app.
-
-Chrome Extension available from the Chrome Web Store [here](https://chrome.google.com/webstore/detail/strong-password-generator/emehklffcaphknhhfhadkjhpfapcbpco).
-
-![](/assets/image21.png)
+Chrome, Edge, Firefox and Safari can suggest a strong random password when you create an account or change a password, and most password manager browser extensions (such as Bitwarden, 1Password and KeePassXC-Browser) have a generator too. Copy the generated password into the password field of the slot in the OnlyKey App.
 
 **Next, let's assign a OATH-TOTP secret for MFA**
 
@@ -437,7 +433,7 @@ flowchart TD
 *This method of two-factor authentication has some notable advantages over using features like 2nd-step verification where a website will send you an SMS message with a code to enter to login. Now that the background is covered we can set this up on your OnlyKey. No phone or app required for setting this up on your OnlyKey but if you wish to maintain a backup of your two-factor authentication codes it may be a good idea to download the app and scan the QR code as a backup in case you lose your OnlyKey.*
 
 :::callout
-**Step 1. Enable MFA (TOTP) on Website -** If you are unsure if the website you want to setup supports TOTP check [here](https://www.dongleauth.com/). For example to do this for your Google Account you must first enable 2-Step Verification and then you select ''SETUP'' as shown below:
+**Step 1. Enable MFA (TOTP) on Website -** If you are unsure if the website you want to setup supports TOTP check [here](https://2fa.directory/). For example to do this for your Google Account you must first enable 2-Step Verification and then you select ''SETUP'' as shown below:
 :::
 
 ![](/assets/image85.png)
@@ -473,12 +469,12 @@ Once your account has been verified you are all set. You can add a username and 
 ![](/assets/app6-slot-advanced-totp-login.png)
 
 :::warning "⚠️ Warning"
-OnlyKey is a device without a battery, it requires the OnlyKey App to be running in order to generate TOTPs. Without the app running it will generate a code of NOTSET. Alternatively, you can browse to [https://apps.crp.to](https://apps.crp.to) if the app is not available.
+OnlyKey is a device without a battery, it requires the OnlyKey App to be running in order to generate TOTPs. Without the app running it will generate a code of NOTSET. Alternatively, you can browse to [https://apps.onlykey.io](https://apps.onlykey.io) (firmware 3.1.0 or later; [https://apps.crp.to](https://apps.crp.to) for firmware 3.0.4 or older) and select **Set Time for OTP 2FA** if the app is not available. See [TOTP On-The-Go](#google-authenticator-otg).
 :::
 
-If you are looking for step-by-step guides on setting up other popular sites with 2FA check out the guides [here](https://authy.com/guides-filter/compatible-with-authy/). Just as with the steps mentioned above, instead of scanning the QR code with an app, click "CAN'T SCAN IT" to copy and paste the text into the OATH-TOTP (Google Authenticator) field of the OnlyKey app.
+If you are looking for step-by-step guides on setting up other popular sites with 2FA see the [Works with OnlyKey](/workswithonlykey) list, which links each service's own setup page. Just as with the steps mentioned above, instead of scanning the QR code with an app, click "CAN'T SCAN IT" to copy and paste the text into the OATH-TOTP (Google Authenticator) field of the OnlyKey app.
 
-To find out if a specific website is supported there is a full list of websites and wether or not they support 2FA [here](https://www.dongleauth.com/). To see if a certain site is supported see that there is a check next to "One Time Passwords (OTP)"
+To find out if a specific website is supported there is a full list of websites and whether they support 2FA [here](https://2fa.directory/). Search for the site and check that it lists "Software token" (TOTP) or "Hardware token" (security key).
 
 #### TOTP (Google Authenticator) On-The-Go {#google-authenticator-otg}
 
@@ -641,8 +637,8 @@ Starting with the 2.5.0 release of KeePassXC you can use OnlyKey in challenge-re
 
 **macOS Install**
 - Download and install KeePassXC from [https://keepassxc.org/download/#mac](https://keepassxc.org/download/#mac)
-- An additional step is required in macOS 10.15 Catalina
-  - Go to Settings -> Security & Privacy -> Input Monitoring
+- An additional step is required on macOS 10.15 and later
+  - Go to **System Settings › Privacy & Security › Input Monitoring** (on macOS 12 and older, **System Preferences › Security & Privacy › Privacy › Input Monitoring**)
   - Unlock and click the +
   - Select KeePassXC and click open
 
@@ -733,13 +729,13 @@ To protect LastPass account with Google Authenticator 2FA follow the steps below
    ![](/assets/image10.png)
 :::
 
-#### DashLane {#dashlane}
+#### Dashlane {#dashlane}
 
-DashLane supports Google Authenticator, Yubico® OTP, and Security Keys. The security key (FIDO2 / U2F) option is the most secure option.
+Dashlane supports Google Authenticator (TOTP) for two-factor authentication, and passwordless sign-in with a security key. It no longer offers security keys as a second factor. See [Works with OnlyKey](/workswithonlykey).
 
-#### Google SmartLock {#google-smartlock}
+#### Google Password Manager {#google-smartlock}
 
-SmartLock is a password manager that is available in Google Chrome, it supports Google Authenticator and Security Keys. The security key (FIDO2 / U2F) option is the most secure option.
+Google Password Manager (formerly Smart Lock) is built into Chrome and Android and is protected by your Google Account, which supports Google Authenticator, passkeys and security keys. The security key (FIDO2 / U2F) option is the most secure option.
 
 ## Preferences {#preferences}
 

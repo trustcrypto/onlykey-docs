@@ -2,7 +2,7 @@
 title: OpenSSH
 description: The OnlyKey can be used with OpenSSH to provide multifactor authentication for SSH keys
 slug: openssh
-last_updated: June, 22, 2021
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, SSH, OpenSSH
 ---
 
@@ -10,13 +10,13 @@ keywords: OnlyKey, SSH, OpenSSH
 
 This document describes how to use the OnlyKey as a second factor authentication device with traditional SSH Keys.
 
-The OnlyKey currently only supports `ecdsa` and `ed25519` keys with OpenSSH.
+This uses the FIDO2 security key support built into OpenSSH (`ecdsa-sk` and `ed25519-sk` keys). The private key file on your computer is useless without the OnlyKey. To keep the whole SSH key on the OnlyKey instead, or to use RSA and OpenPGP keys, see [onlykey-agent](/onlykey-agent).
 
 ## Quickstart Guide
 
-1. You must have OpenSSH v8.2 or higher and the necessary [prerequisites](#prerequisites) installed.
+1. You must have OpenSSH 8.2 or higher and the necessary [prerequisites](#prerequisites) installed. The remote server must also run OpenSSH 8.2 or higher.
 
-2. You may now generate your SSH keys using `ssh-keygen`.  Provide any desired optional arguments and you will be prompted to press your OnlyKey and provide an optional passphrase.
+2. You may now generate your SSH keys using `ssh-keygen`.  Provide any desired optional arguments and you will be prompted to press your OnlyKey and provide an optional passphrase. To also require the OnlyKey PIN each time the key is used, add `-O verify-required`.
 
 ```
 $ ssh-keygen -t ecdsa-sk
@@ -68,7 +68,7 @@ Confirm user presence for key ECDSA-SK SHA256:ECFmaoLZENpq0rLem8HC1F6vTwH1pjsnR6
 
 ## FIDO2 Resident Keys
 
-1. OnlyKey firmware v2.1.1 or higher is required to use this feature.
+1. OnlyKey firmware v2.1.1 or higher is required to use this feature. A resident (discoverable) key is stored on the OnlyKey, so you can use it on another computer without copying the key file.
 
 Use the following command to generate a key and store it on the device:
 
@@ -88,17 +88,25 @@ Relying Party       Username            Credential ID
 ssh:                openssh             F6pS8iFTMI9ezUZRMD39pMgC3CMpEwVCq9Y6O8YEc3lNGuMGEOihYhFZYP4ewiPmUpyfS26AIA3LXlwyHIrx4rG/fR67AA==
 ```
 
+4. To use a resident key on another computer, load it from the OnlyKey into `ssh-agent`, or save a key handle file with `ssh-keygen -K`:
+
+```
+$ ssh-add -K
+$ ssh-keygen -K
+```
+
 ## Prerequisites {#prerequisites}
 
 ### Windows
-Follow the install guide [here](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) and install "OpenSSH Client"
+Follow the install guide [here](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse) and install "OpenSSH Client"
 
 ### Mac
+The OpenSSH that comes with macOS does not support security keys, so install it with [Homebrew](https://brew.sh/):
 ```
 $ brew install openssh
 ```
 
-### Ubuntu (20.10 Groovy Gorilla) & Debian (bullseye)
+### Ubuntu (20.10 or later) & Debian (11 bullseye or later)
 ```
 $ apt install openssh-client
 ```

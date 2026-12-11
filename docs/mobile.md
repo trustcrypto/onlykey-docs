@@ -2,7 +2,7 @@
 title: Using OnlyKey with Mobile Devices (iPhone and Android)
 description: How do I use OnlyKey with mobile devices like iPhone and Android?
 slug: mobile
-last_updated: Nov, 25, 2026
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, Android, mobile, iPhone, iOS
 ---
 
@@ -68,38 +68,29 @@ Registering and logging in with OnlyKey as a security key on Android is almost t
 If you have already registered OnlyKey as a security key for a website on desktop computer you may still have to re-register security key on Android.
 :::
 
-### Using OnlyKey to encrypt files on Android
+### Using OnlyKey to encrypt and decrypt files on Android {#encrypt-files-android}
 
-This is currently supported using Firefox and Chrome browsers for Android. To use OnlyKey to encrypt/decrypt files:
+The [OnlyKey web app](/webcrypt) works in Chrome and Firefox for Android. It runs entirely in the browser and talks to the OnlyKey the same way a security key does.
 
-- Plug OnlyKey into mobile device using adapter
-- Enter PIN to unlock OnlyKey
-- Browse to https://apps.onlykey.io/app/encrypt-file (firmware 3.1.0) or https://apps.crp.to/encrypt-file (firmware 3.0.4 or older)
-- A pop-up will appear that you must accept for the device to communicate with OnlyKey
-- If OnlyKey is correctly connected a message will show "OnlyKey v0.2-beta.8c Secure Connection Established"
-- Enter your Keybase username and the recipient's username (if you are encrypting files for yourself this is your username)
-- Select files to encrypt and click encrypt and sign
-- Accept the pop-up messages that appear so that the device may communicate with OnlyKey
-- Enter the challenge code on OnlyKey
+To encrypt a file:
+
+- Plug OnlyKey into the mobile device using an adapter, and enter your PIN to unlock it
+- Browse to [Encrypt › File](https://apps.onlykey.io/app/encrypt-file) (firmware 3.1.0 or later) or https://apps.crp.to/encrypt-file (firmware 3.0.4 or older)
+- Enter the recipient's Keybase username or Protonmail address, or paste their public key. To sign, also enter your own
+- Choose the file and select **Encrypt and Sign**
+- Accept the security key prompts the browser shows, and confirm on the OnlyKey when asked
+
+To decrypt a file:
+
+- Browse to [Decrypt › File](https://apps.onlykey.io/app/decrypt-file) (firmware 3.1.0 or later) or https://apps.crp.to/decrypt-file (firmware 3.0.4 or older)
+- Choose the encrypted file (usually ending in `.gpg`) and select **Decrypt and Verify**, or **Decrypt Only**
+- Accept the browser prompts and confirm on the OnlyKey. The decrypted file downloads to the device
+
+The [age](https://apps.onlykey.io/app/age-encrypt) pages and the [Post-Quantum Vault](/vault) work the same way on firmware 3.1.0 or later. For every step, see [OnlyKey WebCrypt](/webcrypt).
 
 :::tip "💡 Pro Tip"
-The challenge code is an added security feature, if ease of use is the priority this can be turned off so that pressing any button will confirm. To do this set 'Disable Challenge Code for PGP' in the OnlyKey app preferences.
+Whether the OnlyKey asks for a button press or a 3-digit challenge code is set under **Preferences › User Input Modes** in the OnlyKey App. See [User Input Modes](/user-input-modes).
 :::
-
-### Using OnlyKey to decrypt files on Android
-
-- Plug OnlyKey into mobile device using adapter
-- Enter PIN to unlock OnlyKey
-- Browse to https://apps.onlykey.io/app/decrypt-file (firmware 3.1.0) or https://apps.crp.to/decrypt-file (firmware 3.0.4 or older)
-- A pop-up will appear that you must accept for the device to communicate with OnlyKey
-- If OnlyKey is correctly connected a message will show "OnlyKey v0.2-beta.8c Secure Connection Established"
-- Enter your Keybase username
-- Select the encrypted file to decrypt (should be a .gpg file) and click decrypt
-- Accept the pop-up messages that appear so that the device may communicate with OnlyKey
-- Enter the challenge code on OnlyKey
-- Once completed a zip file containing your files will be downloaded to Android
-- Use a zip utility app to open the zip and access files i.e. Winzip for Android
-
 
 ### Using OnlyKey as a Security Key on iOS
 
