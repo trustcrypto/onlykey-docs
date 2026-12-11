@@ -80,7 +80,7 @@ Pages `usersguide`, `duousersguide`, `app`, `importpgp`, `linux` used FontAwesom
 - `https://docs.crp.to/49-onlykey-blink.rules` (`full-disk-encryption.md`) — a raw file on the old docs host; confirm it still exists or rehost it.
 - Several reference links use `http://` (NIST, apache.org, wassenaar.org, etc.) — work, but `https://` is preferable where available.
 - Mixed casing `www.Yubico.com` vs `www.yubico.com` — cosmetic.
-- Beta-7 firmware download URLs in `legacyupgradeguide.md` — legacy guide; left as-is.
+- Beta-7 firmware download URLs in `legacyupgradeguide.md` — page archived (moved to `archive/`, Dec 2026).
 
 External link **targets** were not fetched/validated for liveness — let me know if you want me to crawl them.
 

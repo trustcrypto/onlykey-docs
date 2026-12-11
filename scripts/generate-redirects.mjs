@@ -17,7 +17,7 @@
  *
  * Run AFTER `docmd build`, against the generated `site/` directory.
  */
-import { readdirSync, statSync, existsSync, writeFileSync, readFileSync } from 'node:fs';
+import { readdirSync, statSync, existsSync, writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SITE = process.argv[2] || 'site';
@@ -36,17 +36,24 @@ const LEGACY_ALIASES = {
   'onlykey-agent-quickstart': 'onlykey-agent/',
   // OnlyKey App 6.0.0 links its Linux USB permissions dialog here.
   appfaq: 'linux/#udev-rule',
+  // Archived pages (see archive/README.md).
+  legacyupgradeguide: 'upgradeguide/',
 };
 
-function stub(target) {
+// Archived pages also had an extensionless URL on the docmd site
+// (/<slug>/), so they get a stub at site/<slug>/index.html as well.
+const ARCHIVED = ['legacyupgradeguide'];
+
+function stub(target, href = target) {
+  // href: where the browser goes (relative to the stub); target: canonical path.
   // target is a path relative to site root, e.g. "duousersguide/" or
   // "onlykey-agent/#gpg-agent-quickstart-guide". Relative targets keep this
   // working under both a custom domain (root) and project-pages (/<repo>/).
-  const hasAnchor = target.includes('#');
+  const hasAnchor = href.includes('#');
   // Only append the inbound hash when the target doesn't already carry one.
   const jsTarget = hasAnchor
-    ? JSON.stringify(target)
-    : `${JSON.stringify(target)} + location.hash`;
+    ? JSON.stringify(href)
+    : `${JSON.stringify(href)} + location.hash`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,10 +61,10 @@ function stub(target) {
 <title>Redirecting&hellip;</title>
 <link rel="canonical" href="/${target}">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=${target}">
+<meta http-equiv="refresh" content="0; url=${href}">
 <script>location.replace(${jsTarget});</script>
 </head>
-<body>Redirecting to <a href="${target}">/${target}</a>&hellip;</body>
+<body>Redirecting to <a href="${href}">/${target}</a>&hellip;</body>
 </html>
 `;
 }
@@ -93,6 +100,16 @@ for (const [oldSlug, target] of Object.entries(LEGACY_ALIASES)) {
   const out = join(SITE, `${oldSlug}.html`);
   if (existsSync(out)) continue;
   writeFileSync(out, stub(target));
+  written++;
+}
+
+for (const oldSlug of ARCHIVED) {
+  const target = LEGACY_ALIASES[oldSlug];
+  const dir = join(SITE, oldSlug);
+  const out = join(dir, 'index.html');
+  if (existsSync(out)) continue;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(out, stub(target, `../${target}`));
   written++;
 }
 
