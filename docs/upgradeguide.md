@@ -2,7 +2,7 @@
 title: Upgrade Guide
 description: Follow this guide to upgrade OnlyKey to firmware 3.1.1 and the OnlyKey App 6.0.0
 slug: upgradeguide
-last_updated: Dec, 9, 2026
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, Firmware, Upgrade, 3.1.1, 3.1.0
 ---
 
@@ -59,7 +59,9 @@ If your OnlyKey has firmware v0.2-beta.8 or earlier you must back up OnlyKey bef
 ## Steps to Upgrade {#steps-to-upgrade}
 
 :::callout
-**Step 1.** **Back up your OnlyKey** - Open the OnlyKey App, go to the Backup/Restore tab and create a backup. Make sure you have your backup key or passphrase. Full instructions are in the [User's Guide](/usersguide#backup-with-onlykey-app).
+**Step 1.** **Back up your OnlyKey** - Open the OnlyKey App, go to the Backup tab and create a backup. Make sure you have your backup key or passphrase. Full instructions are in the [User's Guide](/usersguide#backup-with-onlykey-app).
+
+![OnlyKey App 6.0.0 Backup tab](/assets/app6-backup.png)
 :::
 
 :::callout
@@ -88,9 +90,9 @@ If your OnlyKey has firmware v0.2-beta.8 or earlier you must back up OnlyKey bef
 
 ### Download Firmware {#download-firmware}
 
-There is a tab named Firmware in the app. This is used to load the latest firmware onto OnlyKey directly through the OnlyKey app.
+The OnlyKey App has a Firmware tab in the left-hand menu. Use it to load the latest firmware onto OnlyKey directly through the OnlyKey App.
 
-![](/assets/newfeature2.png)
+![OnlyKey App 6.0.0 Firmware tab](/assets/app6-firmware.png)
 
 - Download <a href="https://github.com/trustcrypto/OnlyKey-Firmware/releases/download/v3.1.1-prod/Signed_OnlyKey_3_1_1_STD.txt" target="_blank" download="Signed_OnlyKey_3_1_1_STD.txt">OnlyKey firmware 3.1.1</a>
 - Go to the Firmware tab in the app
