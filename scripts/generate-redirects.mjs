@@ -26,7 +26,7 @@ const SITE = process.argv[2] || 'site';
 // optional #anchor). Covers pages renamed during the docmd migration AND
 // docs.crp.to-era standalone pages whose content was folded into another page.
 const LEGACY_ALIASES = {
-  internationaledition: 'ite/',
+  internationaledition: 'faq/#ite',
   vitrualmachines: 'virtualmachines/',
   'keepassxc-2-1-0': 'usersguide/#keepassxc',
   // docs.crp.to-era quickstart pages, now sections of the agent page.
@@ -39,11 +39,13 @@ const LEGACY_ALIASES = {
   // Archived pages (see archive/README.md).
   legacyupgradeguide: 'upgradeguide/',
   'keepassxc-upgrade': 'usersguide/#keepassxc',
+  ite: 'faq/#ite',
+  pdguide: 'features/#plausible-deniability-feature',
 };
 
 // Archived pages also had an extensionless URL on the docmd site
 // (/<slug>/), so they get a stub at site/<slug>/index.html as well.
-const ARCHIVED = ['legacyupgradeguide', 'keepassxc-upgrade'];
+const ARCHIVED = ['legacyupgradeguide', 'keepassxc-upgrade', 'ite', 'pdguide'];
 
 function stub(target, href = target) {
   // href: where the browser goes (relative to the stub); target: canonical path.

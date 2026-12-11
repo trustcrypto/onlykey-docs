@@ -79,11 +79,11 @@ In addition to on-device PIN security OnlyKey has functionality that smart cards
 
 There are a variety of hardware and software tokens out there. Some support FIDO U2F and others support Yubikey OTP and yet others support Google Authenticator (TOTP). Unfortunately for users not all websites support all of these. There is no standardization of two-factor support among websites so in order to log in using a token you often need multiple tokens and apps. OnlyKey set out to address this issue and make two-factor authentication usable by supporting the methods most commonly used by websites. Additionally, by combining this with password management we can provide users with a secure login with the touch of a button.
 
-## What specifically are the differences between the Standard Edition firmware and the International Travel Edition firmware?
+## What specifically are the differences between the Standard Edition firmware and the International Travel Edition firmware? {#ite}
 
 The International Travel Edition was removed in firmware 3.1.0; there is now one firmware edition, used by both OnlyKey and OnlyKey DUO. The answer below describes the edition for OnlyKeys that still run it.
 
-The International Travel Edition firmware is essentially a feature limited version of the OnlyKey. It is a fully functional password manager but does not utilize encryption and may be usable in countries where encryption is banned/restricted. More information [here](/ite).
+The International Travel Edition firmware is essentially a feature limited version of the OnlyKey. It is a fully functional password manager but does not utilize encryption and may be usable in countries where encryption is banned/restricted. The International Travel Edition Guide has been retired; for help with an OnlyKey that still runs it, ask on the [OnlyKey forum](https://forum.onlykey.io).
 
 ## What post-quantum support does OnlyKey have?
 

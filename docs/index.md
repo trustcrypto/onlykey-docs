@@ -94,7 +94,3 @@ The Knowledge Base contains guides and information for using OnlyKey in specific
 
 **[Works with OnlyKey](/workswithonlykey)** - A list of applications and things that work with OnlyKey
 
-**[International Travel Edition Guide](/ite)** - For OnlyKeys with the International Travel Edition firmware, which was removed in firmware 3.1.0.
-
-**[Plausible Deniability Setup Guide](/pdguide)** - For OnlyKeys already set up with plausible deniability. It can no longer be set up on firmware 3.1.0.
-
