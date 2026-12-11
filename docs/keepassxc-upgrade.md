@@ -2,14 +2,14 @@
 title: KeepassXC Upgrade Guide
 description: Follow this guide to upgrade OnlyKey firmware and configure KeepassXC challenge-response
 slug: keepassxc-upgrade
-last_updated: Oct, 29, 2020
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, Firmware, Upgrade
 ---
 
 With OnlyKey firmware 2.1.0 support for challenge-response is now compatible with Yubikey devices. This permits OnlyKey and Yubikey to be used interchangeably for challenge-response with KeePassXC. A KeePassXC database can be unlocked with OnlyKey, Yubikey, or both if they share the same HMAC key. OnlyKey comes with a random key already set, however a custom key may be set following the guide [here](/usersguide#challenge-response).
 
 Additionally, OnlyKey now supports customizable "HMAC User Input Mode" which allows the user to select if button press is required for challenge-response.
-![](/assets/prefs.png)
+![](/assets/app6-preferences-advanced.png)
 
 ## Before OnlyKey Upgrade
 

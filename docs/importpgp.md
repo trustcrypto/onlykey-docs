@@ -2,7 +2,7 @@
 title: Import keys from Keybase, Protonmail, and GPG
 description: How to use export keys from Protonmail, Keybase, and GPG and load onto OnlyKey
 slug: importpgp
-last_updated: Mar, 24, 2021
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, mailvelope, protonmail, keybase, pgp, openpgp
 ---
 
@@ -252,10 +252,10 @@ Only load keys on a computer that you trust (i.e. never a publicly accessible or
 *   Re-enter your PIN, you will see the OnlyKey LED flash red while in config mode.
 
 :::callout
-**Step 4.** Paste the copied private key into the OpenPGP Private Key (PEM Format) box. Ensure *Auto Load* is selected as Slot, enter the same passphrase you used with Keybase, Protonmail, or GPG. When finished select Save to OnlyKey
+**Step 4.** Open the Keys tab in the OnlyKey App and paste the copied private key into the Key box. Ensure *Auto Load* is selected as Slot, enter the same passphrase you used with Keybase, Protonmail, or GPG. When finished select Save to OnlyKey
 :::
 
-![](/assets/loadkey1.png)
+![](/assets/app6-keys.png)
 
 :::note
 Selecting set as backup key will use your Keybase key to encrypt backups. Setting this will override any previously set backup passphrase/key as there can only be one backup key set.
