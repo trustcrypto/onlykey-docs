@@ -2,7 +2,7 @@
 title: About Security
 description: This article talks about the security features and security architecture of OnlyKey
 slug: security
-last_updated: April, 29, 2020
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, security
 ---
 
@@ -373,7 +373,7 @@ With user interaction, the touch pin values change significantly. Also the touch
 
 Putting a device in config mode is required to configure certain things like PGP keys and some preferences:
 
-![](/assets/preferences.png)
+![](/assets/app6-preferences-advanced.png)
 
 This secondary feature has been added to provide additional protection against the following scenario:
 
@@ -387,5 +387,5 @@ Additional security may be added with the backup key mode mentioned below.
 
 There is also an option to lock the backup key which ensures that the backup key may not be changed on a device. Enabling this option where there is no backup key permanently disables the backup feature until a factory default occurs.
 
-![](/assets/lockmode.png)
+![](/assets/app6-preferences-backup-key-mode.png)
 

@@ -2,7 +2,7 @@
 title: "OnlyKey User's Guide"
 description: "The OnlyKey user's guide provides step-by-step instructions for configuring and using OnlyKey."
 slug: usersguide
-last_updated: Nov, 25, 2026
+last_updated: Dec, 11, 2026
 keywords: "OnlyKey, User's Guide"
 ---
 
@@ -81,7 +81,7 @@ You can ensure the integrity of your downloaded file by verifying the checksum. 
 :::
 
 :::tip "💡 Pro Tip"
-As you use the OnlyKey app you can hover over icons for tooltips and click on icon's to browse to that topic in the documentation ![](/assets/tooltip.png)
+As you use the OnlyKey app you can hover over icons for tooltips and click on icon's to browse to that topic in the documentation ![](/assets/app6-tooltip.png)
 :::
 
 ***Proceed to OnlyKey setup below***
@@ -93,28 +93,28 @@ If you have already setup OnlyKey using quick setup proceed to [Account Setup](#
 ::: steps
 1. Insert OnlyKey and select [Next] to get started.
 
-   ![](/assets/config1.png)
+   ![](/assets/app6-setup-landing.png)
 
    *Before setting a PIN: you may find it easier to remember a pattern rather than a 7–10 digit PIN, similar to the patterns used to unlock a phone lock screen.*
 
    ![](/assets/image86.png)
 2. Enter a PIN code on the OnlyKey Keypad, check the disclaimer box, and select [Next].
 
-   ![](/assets/ite2.png)
+   ![](/assets/app6-setup-pin.png)
 3. Re-enter PIN code, and select [Next].
 4. Enter a PIN code for second profile, check the disclaimer box, and select [Next].
 
-   ![](/assets/config4.png)
+   ![](/assets/app6-setup-pin2.png)
 5. If you wish to set a self-destruct PIN, enter a PIN code, check the disclaimer box, and select [Next].
 
-   ![](/assets/config5.png)
+   ![](/assets/app6-setup-sdpin.png)
 6. Re-enter PIN code, and select [Next].
 7. Follow the instructions to enter a Backup Passphrase and select [Next].
 
-   ![](/assets/setup7-2.png)
+   ![](/assets/app6-setup-passphrase.png)
 8. If you have an OnlyKey backup to restore, select [Choose File], select your OnlyKey backup file, and then select [Next] to load it onto your OnlyKey. If you do not have a backup, just select [Next] to complete the setup.
 
-   ![](/assets/setup10.png)
+   ![](/assets/app6-setup-restore.png)
 :::
 
 Your device is now set up and will automatically reboot. You will be prompted to enter your PIN from now on when using the OnlyKey.
@@ -147,29 +147,29 @@ Prefer a how-to video? Watch one [here](https://vimeo.com/967163806) that demons
 
 Now that your OnlyKey is unlocked you see this screen.
 
-![](/assets/image31.png)
+![](/assets/app6-slots.png)
 #### All About Slots {#all-about-slots}
 
-The Slots area of the application is where you will set up things like your usernames, passwords, and 2 factor. As you can see the word ''empty'' is shown 12 times next to a button with a number and a letter. Each of these buttons refer to one of the slots on your OnlyKey.
+The Slots area of the application is where you will set up things like your usernames, passwords, and 2 factor. As you can see `<empty>` is shown 12 times next to a button with a number and a letter. Each of these buttons refer to one of the slots on your OnlyKey.
 
 **What are slots?** On the OnlyKey you have 6 buttons and 12 available slots in each profile. Each slot can be set with a Label, URL, Username, Password, and two-factor authentication. Each slot is assigned to a button on your OnlyKey. So for example if you were to save your Google password to slot 1a, then to type out your Google password you would tap button 1 on your OnlyKey for less than one second (Slot 1a). If you were to save your Yahoo password to slot 1b, then to type out your Yahoo password you would hold button 1 on your OnlyKey for more than one second (Slot 1b).
 
 Each button has two slots assigned to it that can be activated by holding the button for less than or more than one second.
 
-The slots that have not been configured have no label so they are shown as ''empty''. Next, let's set a label to slot 1a.
+The slots that have not been configured have no label so they are shown as `<empty>`. Next, let's set a label to slot 1a.
 
 #### Set a Label {#set-a-label}
 
 ::: steps
-1. Click the 1a button in the OnlyKey app and see the Slot 1a Configuration
-2. Enter a label such as Gmail in the Label field, check the box next to Label, and click Submit.
+1. Click the 1a button in the OnlyKey app to open the slot configuration window
+2. Enter a label such as Gmail in the Label field, check the box next to Label, and click Set Slot.
 
-   ![](/assets/image36.png)
+   ![](/assets/app6-slot-label.png)
 :::
 
 *Now the label you entered is assigned to slot 1a. Slot labels are helpful if you forget which button is assigned to which account you can open the OnlyKey app at any time to see how it is set up.*
 
-![](/assets/image66.png)
+![](/assets/app6-slots-label.png)
 
 #### OnlyKey On-The-Go {#otg}
 
@@ -211,11 +211,11 @@ The example configuration shown below would be to set OnlyKey to store our Googl
 ::: steps
 1. Click the 1a button in the OnlyKey app, click the checkboxes and enter values as shown:
 
-   ![](/assets/image89.png)
-2. Click submit to save the configuration to OnlyKey:
+   ![](/assets/app6-slot-basic-google.png)
+2. Click Set Slot to save the configuration to OnlyKey:
 
    **Now the configuration is saved and shows up in the OnlyKey app as ''Google 1''**
-   ![](/assets/image91.png)
+   ![](/assets/app6-slots-google.png)
 3. Now to log in we browse to Google login page, if prompted we type our Gmail address and select Next. When presented with the password field we press button #1 on OnlyKey to output the password into the password field.
 
    ![](/assets/image90.png)
@@ -232,11 +232,11 @@ The example configuration shown below would be to set OnlyKey to store our Dropb
 ::: steps
 1. Click the 1b button in the OnlyKey app, click the checkboxes and enter values as shown:
 
-   ![](/assets/image93.png)
-2. Click submit to save the configuration to OnlyKey:
+   ![](/assets/app6-slot-basic-dropbox.png)
+2. Click Set Slot to save the configuration to OnlyKey:
 
    **Now the configuration is saved and shows up in the OnlyKey app as ''Dropbox''**
-   ![](/assets/image94.png)
+   ![](/assets/app6-slots-dropbox.png)
 3. Now to log in we browse to Dropbox login page, click on the username field and hold button #1 (for more than one second) on OnlyKey to output the username and password into the login field.
 
    ![](/assets/image92.png)
@@ -259,11 +259,11 @@ Delays may be set to allow for the web page to load.
 ::: steps
 1. Click the 2a button in the OnlyKey app, select the Full Configuration (Advanced) tab, click the checkboxes and enter values as shown:
 
-   ![](/assets/image95.png)
-2. Click submit to save the configuration to OnlyKey:
+   ![](/assets/app6-slot-advanced-custom.png)
+2. Click Set Slot to save the configuration to OnlyKey:
 
    **Now the configuration is saved and shows up in the OnlyKey app as ''Custom Login'**
-   ![](/assets/image96.png)
+   ![](/assets/app6-slots-custom.png)
 3. Now to log in we browse to custom login page, click on the username field and press button #2 on OnlyKey to output the username and press RETURN. OnlyKey then waits 3 seconds for the page to load before entering password into the password field.
 :::
 
@@ -277,7 +277,7 @@ While the Advanced Login options cover the majority of login scenerios there sti
 - Press RETURN<br>
 <br>
 You can enter ' \t' or ' \r' inline with slot data to type the extra TAB or RETURN and ' \d3' to DELAY 3 seconds. <br>
-![](/assets/image97.png)
+![](/assets/app6-slot-advanced-inline.png)
 
 Where in the username field the value is set to:<br>
 ```
@@ -307,7 +307,7 @@ Using the URL field provides protection against spear phishing attacks as this p
 
 ![](/assets/image72.png)
 
-![](/assets/image23.png)
+![](/assets/app6-slot-advanced-url.png)
 
 #### Test a Slot {#test-a-slot}
 
@@ -340,18 +340,18 @@ Once you set your desired account information to a slot then try it out by going
 ![](/assets/image42.png)
    </td>
    <td><em>With URL - You will notice that "Tab before UserName" is checked. This will select the username field as it is not automatically selected when the page loads.</em>
-![](/assets/image54.png)
+![](/assets/app6-example-kraken-url.png)
 <em>Without URL - Browse to the login page first and place cursor in the username field before selecting the assigned OnlyKey button.</em>
-![](/assets/image4.png)
+![](/assets/app6-example-kraken.png)
    </td>
   </tr>
   <tr>
    <td>Site where username is remembered after first login (i.e. Google).
    </td>
    <td><em>Password and 2FA only - This is usually the best option if you remember your username/email address as this will work on any computer whether your username is remembered or not. This method does not include URL in case you are prompted for a password.</em>
-![](/assets/image60.png)
+![](/assets/app6-example-google-nourl.png)
 <em>Username Remembered w/URL - If you use your device mostly on a computer where you username is remembered this is a good option. If you use this configuration on a computer where username is not remembered then you must output of the login information into notepad and paste into login fields.</em>
-![](/assets/image61.png)
+![](/assets/app6-example-google-url.png)
    </td>
   </tr>
   <tr>
@@ -361,7 +361,7 @@ After loading next page
 ![](/assets/image47.png)
    </td>
    <td><em>You will notice that "Tab before OTP" is checked. This will select the OTP field as it is not automatically selected when the page loads.</em>
-![](/assets/image44.png)
+![](/assets/app6-example-salesforce.png)
    </td>
   </tr>
   <tr>
@@ -369,7 +369,7 @@ After loading next page
 ![](/assets/image28.png)
    </td>
    <td>
-![](/assets/image52.png)
+![](/assets/app6-example-itglue.png)
    </td>
   </tr>
 </table>
@@ -456,9 +456,9 @@ Selecting ''CAN'T SCAN IT'' will display the private code. Select this text and 
 
 Now open the OnlyKey App and unlock your OnlyKey. Select the Slot to configure and paste this code into the field located next to ''OATH-TOTP (Google Authenticator)'' as shown below:
 
-![](/assets/image65.png)
+![](/assets/app6-slot-mfa-totp.png)
 
-Once you click submit your OnlyKey is ready to generate OTPs.
+Once you click Set Slot your OnlyKey is ready to generate OTPs.
 
 :::callout
 **Step 3. Generate OTP -** Place your cursor in the ''Enter code'' field and press the button that corresponds to the slot that was set. In the example above we set slot 2a so we press the #2 button to generate the OTP.
@@ -470,7 +470,7 @@ Once you click submit your OnlyKey is ready to generate OTPs.
 
 Once your account has been verified you are all set. You can add a username and password to this slot so that you can do a one touch login. Keep in mind that the page may take a second or two to load where your 6 digit OTP is entered so set the delay accordingly, 4 - 5 seconds delay should work in most cases.
 
-![](/assets/image37.png)
+![](/assets/app6-slot-advanced-totp-login.png)
 
 :::warning "⚠️ Warning"
 OnlyKey is a device without a battery, it requires the OnlyKey App to be running in order to generate TOTPs. Without the app running it will generate a code of NOTSET. Alternatively, you can browse to [https://apps.crp.to](https://apps.crp.to) if the app is not available.
@@ -507,7 +507,7 @@ The majority of Yubikey® OTP applications online require Yubicloud setup. See t
 
 *   Copy and paste these into the corresponding fields in the OnlyKey App Full Configuration (Advanced) tab.
 
-![](/assets/image62.png)
+![](/assets/app6-slot-mfa-yubiotp.png)
 
 *   Select ''Set Slot'' to write these values to your OnlyKey
 *   Now your OnlyKey is ready to function in Yubikey® OTP mode
@@ -587,7 +587,7 @@ FIDO2 allows support of extensions such as the HMAC SHA1 extension for challenge
 #### Challenge-Response {#challenge-response}
 
 Challenge response is a form of authentication where an application sends a unique challenge and OnlyKey sends back an HMACSHA1 response. This response may be used for things like encryption of data which is used by software such as [KeePassXC](#keepassxc). OnlyKey flashes yellow when a challenge is received and user presses any button on OnlyKey to authorize the response. OnlyKey supports customizable "HMAC User Input Mode" which allows the user to select if button press is required for challenge-response.
-![](/assets/prefs.png)
+![](/assets/app6-preferences-advanced.png)
 
 By default, no setup is required for challenge-response as OnlyKey has random HMAC key set by default and two available HMAC slots.
 
@@ -601,9 +601,9 @@ For example, a random secret key may be generated and loaded into slots 1 and 2 
 
 The same secret key may be loaded into HMAC slots 1 and 2 using the OnlyKey App. Make sure to pad the end with 0s like this:
 
-![](/assets/hmacload.png)
+![](/assets/app6-advanced-hmac.png)
 
-You will see a success message in the app "Last message received: Successfully set" indicating it loaded successfully
+You will see "Successfully set" under Last Messages in the app, indicating it loaded successfully
 
 This may also be loaded into slots 1 (130 in CLI) and 2 (129 in CLI) using the [OnlyKey CLI](/command-line).
 ![](/assets/okchal2-cli.png)
@@ -722,10 +722,10 @@ To protect LastPass account with Google Authenticator 2FA follow the steps below
 3. You will be prompted to enter your master password and then the key is displayed.
 
    ![](/assets/image11.png)
-4. Copy and paste the key into the Google Auth OTP field of the OnlyKey app for the slot that you want to set up.
+4. Copy and paste the key into the OATH-TOTP (Google Authenticator) field of the OnlyKey app for the slot that you want to set up.
 
-   ![](/assets/image53.png)
-5. Make sure to check the radio button next to Google Auth OTP and select Submit.
+   ![](/assets/app6-slot-mfa-lastpass.png)
+5. Make sure to check the box next to OATH-TOTP (Google Authenticator) and select Set Slot.
 6. Go back to the LastPass app and select Update. You will be prompted for your password again and then your current verification code. Click inside the verification code box and press the button assigned to the slot you set up on your OnlyKey to type out the verification code.
 
    ![](/assets/image74.png)
@@ -745,7 +745,7 @@ SmartLock is a password manager that is available in Google Chrome, it supports 
 
 OnlyKey has several customizable preferences that can be accessed from the preferences tab of the configuration app.
 
-![](/assets/image63.png)
+![](/assets/app6-preferences.png)
 
 ### Configurable Inactivity Lockout Period {#configurable-inactivity-lockout-period}
 
@@ -966,10 +966,10 @@ Prefer a how-to video? Watch one [here](https://vimeo.com/967904007) that demons
 
 ::: steps
 1. First, you must have a backup passphrase or key set on your OnlyKey.
-2. Click on the Backup/Restore tab of the OnlyKey app.
+2. Click on the Backup tab of the OnlyKey app.
 3. Click inside the Backup data box and then hold down the 1 button on your OnlyKey for 5 seconds or more and then release. This will type out an encrypted backup of your OnlyKey configuration into the box. Select save file to save the backup file which has a timestamp so you can keep track of the latest backup file.
 
-   ![](/assets/image78.png)
+   ![](/assets/app6-backup.png)
 :::
 
 :::tip "💡 Pro Tip"
@@ -997,11 +997,11 @@ The way that a restore works is that it overwrites the current information on yo
 ::: steps
 1. Ensure that a PIN is set on the target OnlyKey by completing the [Initial Setup](#initial-setup) section and ensure that the same passphrase/key is loaded onto the OnlyKey that was used to backup.
 2. Put the OnlyKey into config mode by holding the 6 button down for more than 5 seconds, and then re-entering your PIN. You will see the OnlyKey LED fade in and out continuously (Red) while in config mode.
-3. Click on the Backup/Restore tab of the OnlyKey App and then click Choose File to select your OnlyKey backup file. Click Restore to OnlyKey.
+3. Click on the Backup tab of the OnlyKey App, select Restore, and then click Choose File to select your OnlyKey backup file. Click Restore to OnlyKey.
 
    If you used the OnlyKey App to create the backup then the name of this file will be ''onlykey-backup-<timestamp>.txt''. The timestamp can be used to make sure you are loading the latest backup.
 
-   ![](/assets/image45.png)
+   ![](/assets/app6-restore.png)
 4. Restore may take a minute or two depending on the amount of data to restore. You will know that the restore is complete when the OnlyKey reboots automatically.
 :::
 
@@ -1076,7 +1076,7 @@ Below is a list of common issues and solutions.
    </td>
   </tr>
   <tr>
-   <td>Entering data into OnlyKey App and selecting submit but the data is not saved
+   <td>Entering data into OnlyKey App and selecting Set Slot but the data is not saved
    </td>
    <td>The check box next to the data must be selected.
    </td>
