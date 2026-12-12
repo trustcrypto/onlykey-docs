@@ -219,7 +219,7 @@ $ onlykey-agent ~/.ssh/onlykey.pub -s
 
 ### Run onlykey-agent in the background {#ssh-background}
 
-To keep the agent running for all your terminals, give it a fixed socket path with `--sock-path` and run it with `--foreground` (or `-d` to put it in the background and print the `SSH_AUTH_SOCK` line):
+To keep the agent running for all your terminals, give it a fixed socket path with `--sock-path` and run it with `--foreground`:
 
 ```
 $ onlykey-agent --foreground --sock-path "$XDG_RUNTIME_DIR/onlykey-agent.sock" ~/.ssh/onlykey.pub &
@@ -228,6 +228,13 @@ $ ssh user@myserver.com
 ```
 
 On macOS, use a path such as `~/.ssh/onlykey-agent.sock` instead of `$XDG_RUNTIME_DIR`.
+
+Or let onlykey-agent put itself in the background with `-d`. It prints the `SSH_AUTH_SOCK` setting for your shell to run:
+
+```
+$ eval "$(onlykey-agent -d ~/.ssh/onlykey.pub)"
+$ ssh user@myserver.com
+```
 
 The OnlyKey does not have to stay plugged in: the agent connects to it only when a request arrives, so plug it in and unlock it when you need to log in.
 
@@ -343,7 +350,7 @@ To export your public key for others: `gpg --armor --export bob@example.com > bo
 **Rebuilding the same key later.** A derived GPG key depends on the OnlyKey, the user ID, and the key creation time. onlykey-gpg uses time 0 (1970-01-01) by default, so `onlykey-gpg init` with the same user ID gives the same key again, even on another computer or on an OnlyKey restored from backup. If you pass `-t` with another time, keep it: you need it to rebuild the key.
 :::
 
-If you change settings or the agent stops responding, stop it with `gpgconf --kill gpg-agent` (or `killall onlykey-gpg-agent`); GnuPG starts it again the next time it needs it.
+If you change settings or the agent stops responding, stop it with `pkill -f onlykey-gpg-agent`; GnuPG starts it again the next time it needs it. (`gpgconf --kill gpg-agent` does not stop onlykey-gpg-agent.)
 
 ### Sign Git commits and tags with GPG {#gpg-git}
 
@@ -436,7 +443,7 @@ ExecStart=%h/.local/bin/onlykey-gpg-agent -vv
 WantedBy=default.target
 ```
 
-Then run `killall onlykey-gpg-agent` and `systemctl --user enable --now onlykey-gpg-agent.service`. Change the `ExecStart=` path if `onlykey-gpg-agent` is installed elsewhere.
+Then run `pkill -f onlykey-gpg-agent` and `systemctl --user enable --now onlykey-gpg-agent.service`. Change the `ExecStart=` path if `onlykey-gpg-agent` is installed elsewhere.
 
 ## Keys {#keys}
 
@@ -588,7 +595,7 @@ Each can be **Button press** (tap any button, the default) or **Challenge code**
 
 ### Setting derived key user input mode {#setting-derived-key-user-input-mode}
 
-The **SSH/GPG derived keys** setting applies to every derived SSH and GPG key. With challenge code, onlykey-agent prints the code with its "Confirm on OnlyKey" message. For SSH the message appears in your terminal. GnuPG starts the agent in the background, so for GPG the message goes to the agent's log (`~/.gnupg/onlykey/gpg-agent.log`); **Button press** is the easier choice for GPG.
+The **SSH/GPG derived keys** setting applies to every derived SSH and GPG key. With challenge code, onlykey-agent prints the code with its "Confirm on OnlyKey" message. For SSH the message appears in your terminal. GnuPG starts the agent in the background, where the message cannot be shown, so use **Button press** for keys you use with GPG.
 
 ### Setting stored key user input mode {#setting-stored-key-user-input-mode}
 
@@ -639,6 +646,6 @@ The **Stored keys** setting applies to keys in RSA1-RSA4 and ECC1-ECC16 (and PQC
 
 **"Too many authentication failures".** Your regular `ssh-agent` or other keys are offered first. Set `IdentitiesOnly yes` and `IdentityFile` as above.
 
-**`gpg: signing failed` or `decryption failed: No secret key`.** Check that `GNUPGHOME` points to `~/.gnupg/onlykey`, and restart the agent with `gpgconf --kill gpg-agent`. With a stored key, check that it was loaded with **Auto Load** so it is marked for signing or decryption.
+**`gpg: signing failed` or `decryption failed: No secret key`.** Check that `GNUPGHOME` points to `~/.gnupg/onlykey`, and restart the agent with `pkill -f onlykey-gpg-agent`. With a stored key, check that it was loaded with **Auto Load** so it is marked for signing or decryption.
 
 **Get a log.** Run onlykey-agent with `-vv`. For GPG, the agent writes `gpg-agent.log` in your GnuPG home directory; for more detail, add `-vv` to the agent command in `run-agent.sh` (or `run-agent.cmd`) there, and remove it when you are done, because at that level the log records the session key of every message you decrypt. If you need help, open an issue at [onlykey-agent](https://github.com/trustcrypto/onlykey-agent/issues) with the log, after removing anything private.
