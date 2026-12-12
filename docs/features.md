@@ -81,8 +81,6 @@ In a pinch and want to wipe your OnlyKey? Enter your self-destruct PIN to wipe E
 ### PLAUSIBLE DENIABILITY FEATURE {#plausible-deniability-feature}
 Plausible deniability can no longer be set up on firmware 3.1.0. An OnlyKey that already uses it keeps working after the upgrade. A second profile is now always encrypted with its own PIN.
 
-*   [Plausible Deniability Setup Guide](/pdguide) (for existing setups)
-
 ### ENCRYPTED BACKUP ANYWHERE {#encrypted-backup-anywhere}
 OnlyKey types out the encrypted backup so it works anywhere independent of apps. Save the encrypted backup to a file or email it to yourself.
 

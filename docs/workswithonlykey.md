@@ -38,7 +38,7 @@ The lists below link to each service's own setup page. To check a site that isn'
 
 ::: grid
 ::: card Offline Password Managers
-- [KeePassXC](https://keepassxc.org/docs/KeePassXC_UserGuide) (challenge-response; see [KeePassXC with OnlyKey](/keepassxc-upgrade) and the [OnlyKey guide](https://onlykey.io/pages/securing-keepassxc-with-onlykey))
+- [KeePassXC](https://keepassxc.org/docs/KeePassXC_UserGuide) (challenge-response; see [KeePassXC with OnlyKey](/usersguide#keepassxc) and the [OnlyKey guide](https://onlykey.io/pages/securing-keepassxc-with-onlykey))
 - [KeePass](https://keepass.info/) (master password stored on OnlyKey)
 - [Password Safe](https://pwsafe.org/) (master password stored on OnlyKey)
 - [pass](https://www.passwordstore.org/) (OpenPGP with [onlykey-agent](/onlykey-agent))
