@@ -2,7 +2,7 @@
 title: Using OnlyKey with Qubes OS
 description: How to use OnlyKey with Qubes OS
 slug: qubes
-last_updated: Nov, 28, 2018
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, vm, qubes, qubes os
 ---
 
@@ -28,7 +28,7 @@ sys-usb dom0 allow,user=root
 
 ### Install OnlyKey App
 
-**Step 3 - Install OnlyKey App** - The OnlyKey app is available as a .deb file [here](https://github.com/trustcrypto/OnlyKey-App/releases/latest). If your USB qube is based on Debian, you should be able to simply download the file in an appVM and move it to your USB qube. You then install the .deb file, like this:
+**Step 3 - Install OnlyKey App** - The OnlyKey app is available as a .deb file [here](https://github.com/trustcrypto/OnlyKey-App/releases/tag/v6.0.0). If your USB qube is based on Debian, you should be able to simply download the file in an appVM and move it to your USB qube. You then install the .deb file, like this:
 
 ```
 dpkg -i OnlyKey_6.0.0_amd64.deb

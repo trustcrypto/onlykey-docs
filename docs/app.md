@@ -2,7 +2,7 @@
 title: OnlyKey App
 description: The OnlyKey App sets up and configures OnlyKey and OnlyKey DUO - PINs, slots, keys, backups, firmware and preferences. Version 6.0.0 for macOS, Windows and Linux.
 slug: app
-last_updated: Nov, 25, 2026
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, App, desktop app, install, 6.0.0
 ---
 
@@ -67,6 +67,15 @@ $ sudo apt install ./OnlyKey_6.0.0_amd64.deb
 The package is signed by CryptoTrust LLC &lt;admin@cryptotrust.net&gt;, key `A1D6 4A3B 496C B0F3 6E12 B46F 9A9F 520D 44EA 53D1` ([public key](https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.3.0/CryptoTrust_LLC_pub.asc)).
 
 The package installs the OnlyKey udev rule (`/etc/udev/rules.d/49-onlykey.rules`), so you can use the OnlyKey without root. If the app still cannot reach the OnlyKey, it shows a **Linux USB Permissions** message; see the [Linux guide](/linux).
+
+**Flatpak (other distributions):** [OnlyKey_6.0.0_x86_64.flatpak](https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_x86_64.flatpak) runs on any x86_64 Linux with Flatpak. It is a bundle file from the release, not a Flathub listing. Install and start it with:
+
+```
+$ flatpak install --user OnlyKey_6.0.0_x86_64.flatpak
+$ flatpak run to.crp.OnlyKey
+```
+
+A Flatpak cannot install udev rules, so [add the OnlyKey udev rule](/linux#udev-rule) yourself. The in-app updater is off in the Flatpak; install a newer bundle the same way to update.
 :::
 
 :::callout
@@ -77,7 +86,8 @@ The package installs the OnlyKey udev rule (`/etc/udev/rules.d/49-onlykey.rules`
 You can ensure the integrity of your download by checking its SHA-256 checksum:<br>
 OnlyKey_6.0.0.dmg: `4a3d6ed88039cc97b7a1b328d1ee3da9ada06832b4b29a69159be29ef7a003f4`<br>
 OnlyKey_6.0.0.exe: `b746adca98d0fd90e79f40a42159eb504f77bef274c7ff5f5d905a763e7eca6b`<br>
-OnlyKey_6.0.0_amd64.deb: `e3b0b6ae44c6a05d666e036fb9ee21e0633333865273c8c148f8808ee0a0926f`
+OnlyKey_6.0.0_amd64.deb: `e3b0b6ae44c6a05d666e036fb9ee21e0633333865273c8c148f8808ee0a0926f`<br>
+OnlyKey_6.0.0_x86_64.flatpak: `164cf2b629a123a63d05fabcb0c89398ece4217681aca73f3877babfdfe64e12`
 :::
 
 :::tip "💡 Pro Tip"

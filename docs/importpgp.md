@@ -12,17 +12,19 @@ OnlyKey uses the same standard OpenPGP keys used by popular services like Proton
 
 For best compatibility we recommend using one of these options:
 
-[Option A](#generating-keys-protonmail) - Create X25519 OpenPGP key with [ProtonMail](https://protonmail.com/blog/elliptic-curve-cryptography/)
+[Option A](#generating-keys-protonmail) - Create X25519 OpenPGP key with [Proton Mail](https://proton.me/news/elliptic-curve-cryptography)
 
-[Option B](#generating-keys-keybase) - Create RSA OpenPGP key with Keybase
+[Option B](#generating-keys-gpg) - Create X25519 OpenPGP or RSA key with GnuPG
 
-[Option C](#generating-keys-gpg) - Create X25519 OpenPGP or RSA key with GnuPG
+[Option C](#generating-keys-keybase) - Create RSA OpenPGP key with Keybase (legacy: Keybase is no longer actively developed, so prefer A or B for a new key)
 
 |  | OnlyKey WebCrypt | Secure Backup | OnlyKey SSH Agent | OnlyKey GPG Agent | Keybase Support | Protonmail Support |
 |-------|--------|---------|---------|---------|---------|---------|
-| Option A | Yes | Yes | Yes | Yes | Yes | Yes |
-| Option B | Yes | Yes | Yes | Yes | Yes | No |
-| Option C | Yes | Yes | Yes | Yes | Yes | No |
+| Option A (Proton Mail) | Yes | Yes | Yes | Yes | Yes | Yes |
+| Option B (GnuPG) | Yes | Yes | Yes | Yes | Yes | No |
+| Option C (Keybase) | Yes | Yes | Yes | Yes | Yes | No |
+
+For a post-quantum OpenPGP key, see [Composite PQC OpenPGP keys](/pqc#composite-pgp).
 
 To use an existing OpenPGP key follow the steps in [Exporting Keys](#exporting-keys).
 
@@ -37,7 +39,7 @@ Only generate keys on a computer that you trust (i.e. never a publicly accessibl
 :::
 
 :::callout
-**Step 1.** Create a free ProtonMail account [here](https://protonmail.com/signup).
+**Step 1.** Create a free ProtonMail account [here](https://proton.me/mail).
 :::
 
 :::callout
@@ -53,6 +55,10 @@ Only generate keys on a computer that you trust (i.e. never a publicly accessibl
 :::
 
 #### Generate OpenPGP Key Using Keybase {#generating-keys-keybase}
+
+:::note
+Keybase still works but is no longer actively developed. For a new key, [Proton Mail](#generating-keys-protonmail) or [GnuPG](#generating-keys-gpg) is the better choice.
+:::
 
 :::warning "⚠️ Warning"
 Only generate keys on a computer that you trust (i.e. never a publicly accessible or shared workstation).
@@ -248,7 +254,7 @@ Only load keys on a computer that you trust (i.e. never a publicly accessible or
 :::
 
 *   Ensure OnlyKey is unlocked
-*   Hold the 6 button down for more than 5 seconds, and then release, you will see the light turn off.
+*   Hold the 6 button down for more than 5 seconds (on OnlyKey DUO, button #1 for more than 10 seconds), and then release, you will see the light turn off.
 *   Re-enter your PIN, you will see the OnlyKey LED flash red while in config mode.
 
 :::callout
@@ -286,7 +292,7 @@ Only export keys on a computer that you trust (i.e. never a publicly accessible 
 #### Protonmail {#exporting-keys-protonmail}
 
 :::callout
-**Step 1.** Follow the instructions in the [Protonmail knowledge base here](https://protonmail.com/support/knowledge-base/download-public-private-key/) to Download your private key
+**Step 1.** Follow the instructions in the [Proton knowledge base here](https://proton.me/support/download-public-private-key) to Download your private key
 :::
 
 :::callout
@@ -331,9 +337,9 @@ You need to determine which keys to load to OnlyKey if you are generating your o
 
 If your key only has one subkey then the primary (master) key is typically used for signing and the subkey is used for decryption. This is the default for keys created with GnuPG and Mailvelope (OpenPGP.js).
 
-Once you determine which key is used for signing and which key is used for decryption:
-- Load the decryption subkey into slot 1 of OnlyKey and check "set as decryption key".
-- Load the signing primary/subkey into slot 2 of OnlyKey and check "set as signature key".
+With **Slot** set to **Auto Load**, the OnlyKey App does this for you: it loads the decryption subkey into slot 1 (RSA1 or ECC1) and the signing key into slot 2 (RSA2 or ECC2), and marks each one as a decryption or signature key. It takes the first subkey as the decryption key, and the second subkey as the signing key if there is one, otherwise the primary key. If your key is laid out differently, check its flags as shown below.
+
+OnlyKey App 6.0.0 marks keys as signature or decryption keys only with Auto Load. A key loaded into another slot is not marked, so [onlykey-agent](/onlykey-agent) and the [web app](/webcrypt) cannot use it.
 
 **Digging Deeper into PGP**
 
@@ -372,32 +378,18 @@ $ gpg2 --export-secret-key -a "asdf"
 :::
 
 *   Ensure OnlyKey is unlocked
-*   Hold the 6 button down for more than 5 seconds, and then release, you will see the light turn off.
+*   Hold the 6 button down for more than 5 seconds (on OnlyKey DUO, button #1 for more than 10 seconds), and then release, you will see the light turn off.
 *   Re-enter your PIN, you will see the OnlyKey LED flash red while in config mode.
 
 :::callout
-**Step 4.** Copy and paste the private key into the RSA Private Key box. Ensure *slot 1* is selected, the same passphrase you used with GPG is entered as passphrase, *Set as decryption key* is selected. If you wish to use your PGP to encrypt OnlyKey backups select *Set as backup key* (Note: If you previously set a backup passphrase and set this the PGP key will be used instead). When finished select Save to OnlyKey
+**Step 4.** Paste the private key into the Key box. Ensure *Auto Load* is selected as Slot and enter the same passphrase you used with GPG. If you wish to use your PGP key to encrypt OnlyKey backups select *Set as backup key*. When finished select Save to OnlyKey.
 :::
 
 :::note
 Selecting set as backup key will use your GPG key to encrypt backups. If you wish to use a different key for backups just load that key and set it as backup. There can only be one backup key set.
 :::
 
-:::callout
-**Step 5.** Select the decryption subkey and save
-:::
-
-You should see a message displayed indicating the key was successfully saved to OnlyKey.
-
-:::callout
-**Step 6.** Paste the copied private key into the RSA Private Key box again. Ensure *slot 2* is selected, the same passphrase you used with GPG is entered as passphrase, and *Set as signature key* is selected. When finished select Save to OnlyKey
-:::
-
-:::callout
-**Step 5.** Select the signing primary/subkey and save
-:::
-
-You should see a message displayed indicating the key was successfully saved to OnlyKey.
+You should see a message displayed indicating the keys were successfully saved to OnlyKey: the decryption subkey in slot 1 and the signing key in slot 2.
 
 **Loading custom GPG private keys onto OnlyKey**
 

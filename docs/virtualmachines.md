@@ -2,7 +2,7 @@
 title: Using OnlyKey with Virtual Machines
 description: How to use OnlyKey with VMware and Virtualbox
 slug: virtualmachines
-last_updated: Feb, 27, 2020
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, vm, vmware, virtualbox, virtual
 ---
 
@@ -21,7 +21,7 @@ usb.generic.allowLastHID = "TRUE"
 - Restart the VM and now you will be able to connect OnlyKey to the VM
 
 :::note
-MacOS CATALINA (10.15+) requires additional security setting to access USB HID devices in VMware Fusion. Click on Apple logo on the top left of the Mac screen -> System Preferences -> Security and Privacy -> Privacy -> Input Monitoring. Select the + button and add VMware Fusion.
+macOS 10.15 and later require an additional security setting to access USB HID devices in VMware Fusion. Open the Apple menu › **System Settings › Privacy & Security › Input Monitoring** (on macOS 12 and older, **System Preferences › Security & Privacy › Privacy › Input Monitoring**). Select the **+** button and add VMware Fusion.
 :::
 
 ### VirtualBox Support

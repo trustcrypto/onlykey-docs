@@ -2,7 +2,7 @@
 title: Post-Quantum Keys
 description: Store and use post-quantum keys on OnlyKey - ML-KEM-768 and X-Wing keys, and composite post-quantum OpenPGP keys. Requires firmware 3.1.0.
 slug: pqc
-last_updated: Nov, 25, 2026
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, post-quantum, PQC, ML-KEM, ML-DSA, X-Wing, OpenPGP, age
 ---
 
@@ -143,7 +143,7 @@ The `security` profile makes the key OnlyKey needs.
 - a v6 key with an **ML-DSA-65+Ed25519** primary key, and
 - an **ML-KEM-768+X25519** encryption subkey as its **first** subkey.
 
-onlykey-cli 1.3.1 reads only the first subkey, so a key that has another subkey (for signing or authentication) before the encryption subkey does not load.
+onlykey-cli (1.3.1 and 1.3.2) reads only the first subkey, so a key that has another subkey (for signing or authentication) before the encryption subkey does not load.
 
 :::warning "⚠️ Keep your public key"
 The OnlyKey cannot give your composite public key back once the private key is loaded. Keep the public key file; you need it to receive messages and to verify your signatures.

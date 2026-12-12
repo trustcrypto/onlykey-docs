@@ -2,63 +2,61 @@
 title: Using OnlyKey with Windows Subsystem for Linux
 description: How to use OnlyKey with Windows Subsystem for Linux (WSL 2)
 slug: wsl
-last_updated: Jun, 15, 2022
+last_updated: Dec, 11, 2026
 keywords: OnlyKey, WSL, WLS2, onlykey-agent
 ---
 
 ## Windows Subsystem for Linux (WSL 2) Support
 
-OnlyKey is supported on WSL2 by following the steps described in the Microsoft article [here](https://docs.microsoft.com/en-us/windows/wsl/connect-usb). As WSL 2 does not have access to USB devices by default the USB/IP open-source project is used to connect devices. 
+WSL 2 does not have access to USB devices by default. OnlyKey is supported on WSL 2 by connecting it with the open-source [usbipd-win](https://github.com/dorssel/usbipd-win) project, as described in the Microsoft article [Connect USB devices](https://learn.microsoft.com/en-us/windows/wsl/connect-usb).
 
-### Step 1. Install WSL 2 and Dependencies on Windows
+:::tip "💡 Pro Tip"
+You may not need WSL at all: [onlykey-agent](/onlykey-agent#installation) works with the OpenSSH that comes with Windows and with Gpg4win, and [onlykey-cli](/command-line#installation) runs on Windows directly.
+:::
 
-**Automatic Setup**
-- Run the Powsershell script <a href="https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/pages/InstallWSL-Step1.ps1" target="_blank" download="InstallWSL-Step1.ps1">here</a> to install WSL 2 and Dependencies on Windows
+### Step 1. Install WSL 2 and usbipd-win on Windows
 
-
-**Manual Setup**
-- Powershell command to install WSL 2 and the default Ubuntu VM
+- From an administrator PowerShell, install WSL 2 and the default Ubuntu distribution, then reboot when asked:
 ```
-> Start-Process powershell -Verb RunAs -ArgumentList 'wsl --install' -Wait  
+> wsl --install
 ```
-- Powershell command to install USB/IP
+- Install usbipd-win (version 4 or later):
 ```
-> Start-Process "winget.exe" -ArgumentList "install",  "--silent",  "--exact dorssel.usbipd-win"
-```
-- Powershell commands to install WSL USB GUI (optional but recommended)
-```
-> Invoke-RestMethod "https://gitlab.com/api/v4/projects/35133362/packages/generic/wsl-usb-gui/3.2/WSL-USB-3.2-g4a21d53.msi" -OutFile $env:USERPROFILE\Downloads\WSL-USB-3.2-g4a21d53.msi
-> Start-Process "msiexec.exe"  -ArgumentList "/I", "$env:USERPROFILE\Downloads\WSL-USB-3.2-g4a21d53.msi /quiet" -Wait
+> winget install --interactive --exact dorssel.usbipd-win
 ```
 
-### Step 2. Reboot and Install OnlyKey-Agent
+### Step 2. Install onlykey-agent and onlykey-cli in WSL
 
-- Reboot system, on reboot Windows will prompt to complete WSL installation once WSL is installed complete steps below:
-
-**Automatic Setup**
-
-- Run the Powsershell script <a href="https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/pages/InstallOnlyKeyAgent-Step2.ps1" target="_blank" download="InstallOnlyKeyAgent-Step2.ps1">here</a> to install the OnlyKey CLI and OnlyKey-Agent in WSL
-
-**Manual Setup**
-
-- Powershell commands to update Ubuntu and install OnlyKey dependencies
+Open Ubuntu (WSL) and install the dependencies, the OnlyKey udev rule, and the OnlyKey tools.
 
 :::note
-WSL uses Ubuntu, so on current releases the system Python is externally-managed ([PEP 668](https://peps.python.org/pep-0668/)). The commands below install `onlykey-agent` with **pipx** instead of a system `pip3 install`.
+Current Ubuntu releases mark the system Python as externally-managed ([PEP 668](https://peps.python.org/pep-0668/)), so the commands below install the tools with **pipx** instead of a system `pip3 install`.
 :::
 
 ```
-> Start-Process bash -ArgumentList '-c "sudo apt update && sudo apt upgrade -y"' -Wait 
-> Start-Process bash -ArgumentList '-c "sudo apt install python3-pip python3-tk libusb-1.0-0-dev libudev-dev linux-tools-5.4.0-77-generic hwdata pipx -y && pipx install --system-site-packages onlykey-agent && pipx ensurepath && wget https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/pages/49-onlykey.rules && sudo cp 49-onlykey.rules /etc/udev/rules.d"' -Wait
-> Start-Process bash -ArgumentList '-c "sudo update-alternatives --install /usr/local/bin/usbip usbip /usr/lib/linux-tools/5.4.0-77-generic/usbip 20"' -Wait
+$ sudo apt update && sudo apt upgrade -y
+$ sudo apt install pipx python3-tk libusb-1.0-0-dev libudev-dev -y
+$ pipx install onlykey
+$ pipx install --system-site-packages onlykey-agent
+$ pipx ensurepath
+$ wget https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/pages/49-onlykey.rules
+$ sudo cp 49-onlykey.rules /etc/udev/rules.d/
+$ sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
-### Step 3. Using OnlyKey in WSL
+With usbipd-win 4 or later and a current WSL kernel, nothing else (such as `linux-tools` or `usbip`) has to be installed in Linux.
 
-- Attach OnlyKey to WSL using WSL USB Manager GUI or with command
+### Step 3. Attach OnlyKey to WSL
+
+- From an administrator PowerShell, share the OnlyKey once (this setting stays until you remove it):
 ```
-usbipd wsl attach --hardware-id=1d50:60fc
+> usbipd bind --hardware-id 1d50:60fc
 ```
-- Run any [onlykey cli](/command-line) or [onlykey-agent](/onlykey-agent) commands as described in [documententation](/index#apps)
+- From a normal PowerShell, attach it to WSL. Do this each time you plug in the OnlyKey or restart WSL:
+```
+> usbipd attach --wsl --hardware-id 1d50:60fc
+```
+  To re-attach it automatically whenever it is plugged in, add `--auto-attach` and leave the window open.
+- While attached, the OnlyKey is not available to Windows. To give it back, run `usbipd detach --hardware-id 1d50:60fc` or unplug it.
 
-
+Then run any [onlykey-cli](/command-line) or [onlykey-agent](/onlykey-agent) commands as described in the [documentation](/index#apps).
