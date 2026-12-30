@@ -22,7 +22,7 @@ OnlyKey may be used to enter passphrase to unlock LUKS encrypted drives. Additio
 $ sudo systemd-cryptenroll --fido2-device=auto /dev/sdX
 ```
 
-Then add `fido2-device=auto` to the volume's options in `/etc/crypttab`. By default `systemd-cryptenroll` asks for a button press when unlocking. If you enroll with `--fido2-with-user-presence=no`, OnlyKey firmware 3.1.2 or later also needs [FIDO2 hmac-secret without a button press](/user-input-modes#hmac-secret) turned on, or the unlock fails. See the [systemd-cryptenroll manual](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html) for details.
+Then add `fido2-device=auto` to the volume's options in `/etc/crypttab`. By default `systemd-cryptenroll` asks for a button press when unlocking. If you enroll with `--fido2-with-user-presence=no`, OnlyKey firmware 3.1.2 or later also needs [FIDO2 hmac-secret without a button press](/user-input-modes#hmac-secret) turned on (`onlykey-cli hmacsecretmode 1` in config mode, or the OnlyKey App), or the unlock fails. See the [systemd-cryptenroll manual](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html) for details.
 
 ### Other
 

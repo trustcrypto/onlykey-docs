@@ -70,7 +70,8 @@ Disk-unlock tools such as `systemd-cryptenroll` get a secret from the OnlyKey th
 If you set a tool up to unlock without a touch (for example `systemd-cryptenroll --fido2-with-user-presence=no`), allow it on the OnlyKey:
 
 - **OnlyKey App:** under **Preferences › Webcrypt Access**, tick **Allow FIDO2 hmac-secret without a button press** and save. The App writes Webcrypt Access and this option together, so check both before you save. Needs OnlyKey App 6.0.2 or later.
-- **onlykey-cli:** add 4 to the `webcryptpolicy` value from the table above, for example `onlykey-cli webcryptpolicy 5` for stored and derived keys plus hmac-secret without a press. Needs onlykey-cli 1.3.3 or later.
+- **onlykey-cli:** `onlykey-cli hmacsecretmode 1` (and `hmacsecretmode 0` to require the press again). This option is stored together with Webcrypt Access, so the command also asks for your Webcrypt Access choice, or takes it as a second value: `onlykey-cli hmacsecretmode 1 1` keeps stored and derived keys. Needs onlykey-cli 1.3.3 or later.
+- With `webcryptpolicy`, the same thing is 4 added to the value from the table above: `webcryptpolicy 4`, `5` or `6`.
 
 Like the other settings on this page, it can be changed only in [config mode](#config-mode). The secret is the same with or without a press, so existing enrollments keep working. The option shows only when the OnlyKey has firmware 3.1.2 or later.
 

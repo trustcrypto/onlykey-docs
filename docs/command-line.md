@@ -268,6 +268,11 @@ What the OnlyKey web app (apps.crp.to / apps.onlykey.io) may do with this OnlyKe
 Add 4 to allow FIDO2 hmac-secret without a button press (firmware 3.1.2 or newer, onlykey-cli 1.3.3 or newer), for example `webcryptpolicy 5` = stored keys allowed + hmac-secret without a press. Values 0-7. [More info](/user-input-modes#hmac-secret)
 Until this is set the key behaves as older firmware did: the web app may use stored keys. [More info](/user-input-modes#webcrypt-access)
 
+#### hmacsecretmode [0|1] [webcrypt]
+FIDO2 hmac-secret (used by disk-unlock tools such as `systemd-cryptenroll`) and the button press. Requires firmware v3.1.2 or newer, onlykey-cli 1.3.3 or newer and config mode.
+0 = Button Press Required (default); 1 = Also without a press, for example for `systemd-cryptenroll --fido2-with-user-presence=no`.
+Stored together with Webcrypt Access, which the key cannot report, so the Webcrypt Access choice is written too: give it as the second value (1 = stored and derived keys, the default; 0 = derived keys only; 2 = web app extension off) or answer the prompt. Same as `webcryptpolicy` with 4 added. [More info](/user-input-modes#hmac-secret)
+
 #### hmackeymode [num]
 Enable or disable button press for HMAC challenge-response
 0 = Button Press Required (default); 1 = Button Press Not Required.
