@@ -265,6 +265,7 @@ User input required to use a web and agent derived key - the OnlyKey web app (ag
 #### webcryptpolicy [num]
 What the OnlyKey web app (apps.crp.to / apps.onlykey.io) may do with this OnlyKey. Requires firmware v3.1.0 or newer and config mode.
 0 = Derived keys only (stored keys / PGP not available to the web app); 1 = Also allow stored keys (PGP) from the web app; 2 = Turn the web app extension off entirely (derived keys included); 3 = same as 2
+Add 4 to allow FIDO2 hmac-secret without a button press (firmware 3.1.2 or newer, onlykey-cli 1.3.3 or newer), for example `webcryptpolicy 5` = stored keys allowed + hmac-secret without a press. Values 0-7. [More info](/user-input-modes#hmac-secret)
 Until this is set the key behaves as older firmware did: the web app may use stored keys. [More info](/user-input-modes#webcrypt-access)
 
 #### hmackeymode [num]

@@ -63,6 +63,17 @@ Webcrypt Access controls what the OnlyKey web app may do with your OnlyKey, thro
 - Ordinary FIDO2 and WebAuthn sign-in to websites is not affected by this setting.
 - If you turned the FIDO2 extension off on firmware 3.0.4, it stays off after upgrading until you save a Webcrypt Access choice.
 
+### FIDO2 hmac-secret without a button press {#hmac-secret}
+
+Disk-unlock tools such as `systemd-cryptenroll` get a secret from the OnlyKey through the FIDO2 hmac-secret extension. From firmware 3.1.2, OnlyKey gives that secret only after a button press. A request made without a press still gets an answer, but without the secret, so the unlock fails.
+
+If you set a tool up to unlock without a touch (for example `systemd-cryptenroll --fido2-with-user-presence=no`), allow it on the OnlyKey:
+
+- **OnlyKey App:** under **Preferences › Webcrypt Access**, tick **Allow FIDO2 hmac-secret without a button press** and save. The App writes Webcrypt Access and this option together, so check both before you save. Needs OnlyKey App 6.0.2 or later.
+- **onlykey-cli:** add 4 to the `webcryptpolicy` value from the table above, for example `onlykey-cli webcryptpolicy 5` for stored and derived keys plus hmac-secret without a press. Needs onlykey-cli 1.3.3 or later.
+
+Like the other settings on this page, it can be changed only in [config mode](#config-mode). The secret is the same with or without a press, so existing enrollments keep working. The option shows only when the OnlyKey has firmware 3.1.2 or later.
+
 ## Change the settings {#change}
 
 All four settings can be changed only in [config mode](#config-mode).
@@ -82,7 +93,7 @@ All four settings can be changed only in [config mode](#config-mode).
 :::
 
 :::callout
-**Step 4.** Under **Webcrypt Access**, choose what the web app can use and save it.
+**Step 4.** Under **Webcrypt Access**, choose what the web app can use, set [Allow FIDO2 hmac-secret without a button press](#hmac-secret) the way you want it (firmware 3.1.2 or later), and save.
 :::
 
 :::callout
