@@ -594,6 +594,8 @@ Button Press is the default for all three on a new or factory-reset key. A key f
 
 With firmware 3.1.0 you can choose what the [OnlyKey web app](/webcrypt) may use: **Stored and derived keys** (the default), **Derived keys only**, or **Off**. Set it in config mode under **Preferences › Webcrypt Access**. See [Webcrypt Access](/user-input-modes#webcrypt-access).
 
+From firmware 3.1.2, FIDO2 hmac-secret (used by disk-unlock tools such as `systemd-cryptenroll`) needs a button press by default. If you unlock without a touch, tick **Allow FIDO2 hmac-secret without a button press** in the same section. See [FIDO2 hmac-secret without a button press](/user-input-modes#hmac-secret).
+
 ### HMAC Mode {#hmac-mode}
 
 OnlyKey supports HMAC challenge-response. By default, user input (button press) is required on OnlyKey to perform HMAC operation. For some use cases such as full-disk encryption no button press may be preferred. With "Button Press Not Required", HMAC challenge-response operations may be performed without user interaction.

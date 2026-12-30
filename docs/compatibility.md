@@ -32,6 +32,7 @@ If a key on firmware 3.0.4 or older is plugged in at apps.onlykey.io, the page s
 | [Post-Quantum Vault](/vault) | 3.1.0+ | web app 4.0.0 |
 | [User input modes](/user-input-modes) (three separate settings) | 3.1.0+ | OnlyKey App 6.0.0 or onlykey-cli 1.3.1+ |
 | [Webcrypt Access](/user-input-modes#webcrypt-access) | 3.1.0+ | OnlyKey App 6.0.0 or onlykey-cli 1.3.1+ |
+| [FIDO2 hmac-secret without a button press](/user-input-modes#hmac-secret) (a press is required by default) | 3.1.2+ | OnlyKey App 6.0.2 or onlykey-cli 1.3.3+ |
 | Encrypted, authenticated web app connection ([transit v2](/webcrypt#transit-v2)) | 3.1.0+ | web app 4.0.0 |
 | SSH/GPG `derived-v2` keys | 3.1.0+ | onlykey-agent 1.1.17+ |
 | SSH and GPG with Windows OpenSSH and Gpg4win | Any | onlykey-agent 1.1.17+ |

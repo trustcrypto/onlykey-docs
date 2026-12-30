@@ -1,6 +1,6 @@
 ---
 title: OnlyKey Command-Line Utility
-description: The OnlyKey Command-Line Utility (onlykey-cli, python-onlykey 1.3.2) is a command line interface to OnlyKey, including post-quantum keys and the age plugin.
+description: The OnlyKey Command-Line Utility (onlykey-cli, python-onlykey 1.3.3) is a command line interface to OnlyKey, including post-quantum keys and the age plugin.
 slug: command-line
 last_updated: Dec, 11, 2026
 keywords: OnlyKey, Command line, onlykey-cli, python-onlykey, age, post-quantum
@@ -11,7 +11,7 @@ keywords: OnlyKey, Command line, onlykey-cli, python-onlykey, age, post-quantum
 OnlyKey-cli - A command line interface to the OnlyKey (Similar functionality to [OnlyKey App](/app)) that can be used for configuration, scripting, and testing.
 
 :::note
-**python-onlykey 1.3.2** is the current release, for OnlyKey firmware 3.1.0 and later. It needs Python 3.10 or newer. Version 1.3.1 added:
+**python-onlykey 1.3.3** is the current release, for OnlyKey firmware 3.1.0 and later. It needs Python 3.10 or newer. Version 1.3.1 added:
 
 - [Post-quantum keys](/pqc): ML-KEM-768 and X-Wing key types for `setkey` and `genkey`, composite PQC PGP keys with `loadpqc`, and the `signpqc` and `decryptpqc` device operations
 - [age-plugin-onlykey](/age), with derived and stored X-Wing keys
@@ -20,6 +20,8 @@ OnlyKey-cli - A command line interface to the OnlyKey (Similar functionality to 
 `setpqc` and `2ndprofilemode` have been removed: use `loadpqc` (or `setkey PQC1-PQC4 p`) instead of `setpqc`. A second profile is always encrypted with its own PIN.
 
 Version 1.3.2 adds stand-alone `onlykey-cli` and `age-plugin-onlykey` executables for Windows and Linux, fixes `setkey HMAC1 h` (setting HMAC keys on firmware 3.1.0 also needs [firmware 3.1.1](/firmware)), and fixes reading slot labels on an OnlyKey DUO, which broke `getlabels` and onlykey-agent on a DUO.
+
+Version 1.3.3 adds `hmacsecretmode` and accepts `webcryptpolicy` 0-7, to allow [FIDO2 hmac-secret without a button press](/user-input-modes#hmac-secret) on firmware 3.1.2. The stand-alone executables below are still 1.3.2.
 :::
 
 ## Installation {#installation}
@@ -265,7 +267,13 @@ User input required to use a web and agent derived key - the OnlyKey web app (ag
 #### webcryptpolicy [num]
 What the OnlyKey web app (apps.crp.to / apps.onlykey.io) may do with this OnlyKey. Requires firmware v3.1.0 or newer and config mode.
 0 = Derived keys only (stored keys / PGP not available to the web app); 1 = Also allow stored keys (PGP) from the web app; 2 = Turn the web app extension off entirely (derived keys included); 3 = same as 2
+Add 4 to allow FIDO2 hmac-secret without a button press (firmware 3.1.2 or newer, onlykey-cli 1.3.3 or newer), for example `webcryptpolicy 5` = stored keys allowed + hmac-secret without a press. Values 0-7. [More info](/user-input-modes#hmac-secret)
 Until this is set the key behaves as older firmware did: the web app may use stored keys. [More info](/user-input-modes#webcrypt-access)
+
+#### hmacsecretmode [0|1] [webcrypt]
+FIDO2 hmac-secret (used by disk-unlock tools such as `systemd-cryptenroll`) and the button press. Requires firmware v3.1.2 or newer, onlykey-cli 1.3.3 or newer and config mode.
+0 = Button Press Required (default); 1 = Also without a press, for example for `systemd-cryptenroll --fido2-with-user-presence=no`.
+Stored together with Webcrypt Access, which the key cannot report, so the Webcrypt Access choice is written too: give it as the second value (1 = stored and derived keys, the default; 0 = derived keys only; 2 = web app extension off) or answer the prompt. Same as `webcryptpolicy` with 4 added. [More info](/user-input-modes#hmac-secret)
 
 #### hmackeymode [num]
 Enable or disable button press for HMAC challenge-response

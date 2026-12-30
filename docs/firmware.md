@@ -24,12 +24,12 @@ The firmware is the software that runs on the OnlyKey itself. In order to load f
 
 ## Current release {#current-release}
 
-The current firmware is **3.1.1**, a fix release for 3.1.0: HMAC challenge-response keys can be set again from the OnlyKey App and onlykey-cli, and PIN entry and button presses are no longer slow or missed when no OnlyKey app is running.
+The current firmware is **3.1.2**, a fix release for 3.1.1: slots no longer come up empty after the inactivity lock while the OnlyKey App is open, backups type out completely again, and FIDO2 logins no longer time out while waiting for the button press. FIDO2 hmac-secret now needs a button press by default; see [FIDO2 hmac-secret without a button press](/user-input-modes#hmac-secret). 3.1.1 made HMAC challenge-response keys settable again from the OnlyKey App and onlykey-cli and fixed slow or missed PIN entry when no OnlyKey app is running.
 
 Firmware 3.1.0 added [post-quantum keys](/pqc), [age](/age) file encryption with derived keys, the [Post-Quantum Vault](/vault), separate [user input modes](/user-input-modes) and Webcrypt Access, and an encrypted, authenticated connection to the [web app](/webcrypt) at apps.onlykey.io, along with security improvements. OnlyKey and OnlyKey DUO use the same firmware file, and there is one edition.
 
-- [Upgrade Guide](/upgradeguide) - back up first, then load 3.1.1
-- Release notes: [3.1.1](https://github.com/trustcrypto/OnlyKey-Firmware/releases/tag/v3.1.1-prod), [3.1.0](https://github.com/trustcrypto/OnlyKey-Firmware/releases/tag/v3.1.0-prod)
+- [Upgrade Guide](/upgradeguide) - back up first, then load 3.1.2
+- Release notes: [3.1.2](https://github.com/trustcrypto/OnlyKey-Firmware/releases/tag/v3.1.2-prod), [3.1.1](https://github.com/trustcrypto/OnlyKey-Firmware/releases/tag/v3.1.1-prod), [3.1.0](https://github.com/trustcrypto/OnlyKey-Firmware/releases/tag/v3.1.0-prod)
 - [Version compatibility](/compatibility)
 
 ## Development
