@@ -1,6 +1,6 @@
 ---
 title: OnlyKey Command-Line Utility
-description: The OnlyKey Command-Line Utility (onlykey-cli, python-onlykey 1.3.2) is a command line interface to OnlyKey, including post-quantum keys and the age plugin.
+description: The OnlyKey Command-Line Utility (onlykey-cli, python-onlykey 1.3.3) is a command line interface to OnlyKey, including post-quantum keys and the age plugin.
 slug: command-line
 last_updated: Dec, 11, 2026
 keywords: OnlyKey, Command line, onlykey-cli, python-onlykey, age, post-quantum
@@ -11,7 +11,7 @@ keywords: OnlyKey, Command line, onlykey-cli, python-onlykey, age, post-quantum
 OnlyKey-cli - A command line interface to the OnlyKey (Similar functionality to [OnlyKey App](/app)) that can be used for configuration, scripting, and testing.
 
 :::note
-**python-onlykey 1.3.2** is the current release, for OnlyKey firmware 3.1.0 and later. It needs Python 3.10 or newer. Version 1.3.1 added:
+**python-onlykey 1.3.3** is the current release, for OnlyKey firmware 3.1.0 and later. It needs Python 3.10 or newer. Version 1.3.1 added:
 
 - [Post-quantum keys](/pqc): ML-KEM-768 and X-Wing key types for `setkey` and `genkey`, composite PQC PGP keys with `loadpqc`, and the `signpqc` and `decryptpqc` device operations
 - [age-plugin-onlykey](/age), with derived and stored X-Wing keys
@@ -20,6 +20,8 @@ OnlyKey-cli - A command line interface to the OnlyKey (Similar functionality to 
 `setpqc` and `2ndprofilemode` have been removed: use `loadpqc` (or `setkey PQC1-PQC4 p`) instead of `setpqc`. A second profile is always encrypted with its own PIN.
 
 Version 1.3.2 adds stand-alone `onlykey-cli` and `age-plugin-onlykey` executables for Windows and Linux, fixes `setkey HMAC1 h` (setting HMAC keys on firmware 3.1.0 also needs [firmware 3.1.1](/firmware)), and fixes reading slot labels on an OnlyKey DUO, which broke `getlabels` and onlykey-agent on a DUO.
+
+Version 1.3.3 adds `hmacsecretmode` and accepts `webcryptpolicy` 0-7, to allow [FIDO2 hmac-secret without a button press](/user-input-modes#hmac-secret) on firmware 3.1.2. The stand-alone executables below are still 1.3.2.
 :::
 
 ## Installation {#installation}
