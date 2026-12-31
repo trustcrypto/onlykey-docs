@@ -143,6 +143,8 @@ Every decryption asks you to confirm on the OnlyKey. How depends on the [user in
 
 The plugin always prints the three-digit challenge code with its prompt, because a key in challenge-code mode shows nothing on the device itself. Enter the digits on the OnlyKey within 20 seconds.
 
+**Files with more than one post-quantum recipient.** age's post-quantum format does not record which recipient each copy of the file key is for, so the plugin has to try them in order, and each try needs a confirmation on the OnlyKey. If you see "derived unwrap failed" and are asked to confirm a second time, that is why. To avoid it, list the OnlyKey recipient first when you encrypt (`-r` and `-R` order is kept).
+
 :::tip "💡 Pro Tip"
 For unattended scripts that decrypt with derived keys, set **Web and agent derived keys** to **None (no confirmation)**. While it is set, the web app can also decrypt with derived keys without a press whenever the OnlyKey is unlocked, so leave it off unless you need it.
 :::
