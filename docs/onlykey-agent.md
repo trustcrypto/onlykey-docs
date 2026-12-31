@@ -595,7 +595,7 @@ Each can be **Button press** (tap any button, the default) or **Challenge code**
 
 ### Setting derived key user input mode {#setting-derived-key-user-input-mode}
 
-The **SSH/GPG derived keys** setting applies to every derived SSH and GPG key. With challenge code, onlykey-agent prints the code with its "Confirm on OnlyKey" message. For SSH the message appears in your terminal. GnuPG starts the agent in the background, where the message cannot be shown, so use **Button press** for keys you use with GPG.
+The **SSH/GPG derived keys** setting applies to every derived SSH and GPG key. With challenge code, onlykey-agent prints the code with its "Confirm on OnlyKey" message. For SSH the message appears in your terminal. GnuPG starts the agent in the background. From lib-agent 1.0.11 the message is then shown in the terminal GnuPG is running in, or in a pinentry window when there is no terminal, until you confirm. With older versions it cannot be shown, so use **Button press** for keys you use with GPG.
 
 ### Setting stored key user input mode {#setting-stored-key-user-input-mode}
 
