@@ -1,6 +1,6 @@
 ---
 title: OnlyKey Command-Line Utility
-description: The OnlyKey Command-Line Utility (onlykey-cli, python-onlykey 1.3.3) is a command line interface to OnlyKey, including post-quantum keys and the age plugin.
+description: The OnlyKey Command-Line Utility (onlykey-cli, python-onlykey 1.3.4) is a command line interface to OnlyKey, including post-quantum keys and the age plugin.
 slug: command-line
 last_updated: Dec, 11, 2026
 keywords: OnlyKey, Command line, onlykey-cli, python-onlykey, age, post-quantum
@@ -11,7 +11,7 @@ keywords: OnlyKey, Command line, onlykey-cli, python-onlykey, age, post-quantum
 OnlyKey-cli - A command line interface to the OnlyKey (Similar functionality to [OnlyKey App](/app)) that can be used for configuration, scripting, and testing.
 
 :::note
-**python-onlykey 1.3.3** is the current release, for OnlyKey firmware 3.1.0 and later. It needs Python 3.10 or newer. Version 1.3.1 added:
+**python-onlykey 1.3.4** is the current release, for OnlyKey firmware 3.1.0 and later. It needs Python 3.10 or newer. Version 1.3.1 added:
 
 - [Post-quantum keys](/pqc): ML-KEM-768 and X-Wing key types for `setkey` and `genkey`, composite PQC PGP keys with `loadpqc`, and the `signpqc` and `decryptpqc` device operations
 - [age-plugin-onlykey](/age), with derived and stored X-Wing keys
@@ -21,7 +21,9 @@ OnlyKey-cli - A command line interface to the OnlyKey (Similar functionality to 
 
 Version 1.3.2 adds stand-alone `onlykey-cli` and `age-plugin-onlykey` executables for Windows and Linux, fixes `setkey HMAC1 h` (setting HMAC keys on firmware 3.1.0 also needs [firmware 3.1.1](/firmware)), and fixes reading slot labels on an OnlyKey DUO, which broke `getlabels` and onlykey-agent on a DUO.
 
-Version 1.3.3 adds `hmacsecretmode` and accepts `webcryptpolicy` 0-7, to allow [FIDO2 hmac-secret without a button press](/user-input-modes#hmac-secret) on firmware 3.1.2. The stand-alone executables below are still 1.3.2.
+Version 1.3.3 adds `hmacsecretmode` and accepts `webcryptpolicy` 0-7, to allow [FIDO2 hmac-secret without a button press](/user-input-modes#hmac-secret) on firmware 3.1.2.
+
+Version 1.3.4 makes `onlykey-cli` quiet unless you add [`--debug`](#onlykey-cli-quickstart-general-options-debug), makes `loadkey` with a named slot ask what the key is for and load the matching key from the file, reads PGP key files [without Node.js](#install-node), adds `age -e -i` with an OnlyKey identity file, and asks before `genkey` replaces a key. The stand-alone executables below are still 1.3.2.
 :::
 
 ## Installation {#installation}
@@ -29,7 +31,7 @@ Version 1.3.3 adds `hmacsecretmode` and accepts `webcryptpolicy` 0-7, to allow [
 ::: tabs
 == tab Windows
 :::note
-The stand-alone executables include Python and everything else they need. The PGP key-file commands (`loadkey` with a key file, `loadpqc`) still need [Node.js](https://nodejs.org), as with pip.
+The stand-alone executables include Python and everything else they need. In the 1.3.2 executables the PGP key-file commands (`loadkey` with a key file, `loadpqc`) need [Node.js](https://nodejs.org). From python-onlykey 1.3.4 they work without it for the usual key files; see [Node.js for key files](#install-node).
 :::
 
 **Stand-alone EXE (no install required)** — download [onlykey-cli-1.3.2-windows-x64.zip](https://github.com/trustcrypto/python-onlykey/releases/download/v1.3.2/onlykey-cli-1.3.2-windows-x64.zip) from the [python-onlykey 1.3.2 release](https://github.com/trustcrypto/python-onlykey/releases/tag/v1.3.2) and unzip it. It contains `onlykey-cli.exe` and `age-plugin-onlykey.exe`. Run `onlykey-cli.exe` to open OnlyKey CLI interactive mode, or run it directly from the command line:
@@ -149,9 +151,16 @@ $ pip3 install "onlykey[age]"
 
 With pipx: `pipx install --system-site-packages "onlykey[age]"`.
 
-### Node.js for loadpqc {#install-node}
+### Node.js for key files {#install-node}
 
-`loadpqc` reads composite post-quantum PGP key files with the OpenPGP.js copy that ships with python-onlykey, which runs under [Node.js](https://nodejs.org). Install Node.js and make sure `node` is on your PATH before using `loadpqc`.
+`loadkey` and `loadpqc` read PGP key files with the OpenPGP.js copy that ships with python-onlykey, which runs under [Node.js](https://nodejs.org). Up to python-onlykey 1.3.3, install Node.js and make sure `node` is on your PATH before using them.
+
+From python-onlykey 1.3.4, Node.js is optional. Without it the key file is read in Python, which handles:
+
+- RSA and Ed25519/X25519 key files as GnuPG exports them (`gpg --armor --export-secret-keys`), with or without a passphrase
+- composite post-quantum key files without a passphrase
+
+For any other key file the command says so, and Node.js is then needed. When Node.js is installed it is used, as before.
 
 ## QuickStart
 
@@ -163,6 +172,9 @@ Usage: onlykey-cli [OPTIONS]
 A command line tool for setting PIN on OnlyKey (Initial Configuration)
 
 ### General Options
+
+#### --debug
+onlykey-cli prints only results (python-onlykey 1.3.4 or later; earlier versions always printed the message log). Add `--debug` to any command, or set `ONLYKEY_DEBUG=1`, to see the message log when troubleshooting, for example `onlykey-cli --debug fwversion`. The log shows message types and sizes, not their contents.
 
 #### version
 Displays the version of the app
@@ -359,9 +371,17 @@ Generates random private key on device
     - d - Use for decryption
     - b - Use for encryption/decryption of backups
   - For generating key see example [here](/command-line#writing-private-keys-and-passwords).
+  - Generating a key replaces any key already stored in that slot. From python-onlykey 1.3.4, `genkey` asks before it does; add `--yes` to skip the question. Scripts (no terminal) are not asked.
+
+#### loadkey [keyfile] [slot] [features] [key number] {#loadkey}
+Loads an OpenPGP private key (RSA or ECC) from an armored key file. Requires config mode. Up to python-onlykey 1.3.3 it also requires **Node.js** on PATH; from 1.3.4 [Node.js is optional](#install-node).
+  - With no [slot], or `auto`, the decryption key goes to slot 1 and the signing key to slot 2 (RSA1/RSA2 or ECC1/ECC2).
+  - With a named slot (RSA1 - RSA4, ECC1 - ECC16), one key is loaded and [features] says what it is for: `s` loads the signing key from the file, `d` (or `b`, backup) the encryption key. For example `loadkey mykey.asc RSA3 d`, then `loadkey mykey.asc RSA4 s`.
+  - [key number] loads that key from the file instead: 0 is the primary key, 1 the first subkey. `loadkey` lists the keys it finds and what each is for.
+  - python-onlykey 1.3.4 or later. Earlier versions loaded the primary key into a named slot and, when [features] was left out, marked an RSA key for decryption; give [features] and check the result if you are on an older version.
 
 #### loadpqc [keyfile] [PQC1-PQC4] [passphrase] {#loadpqc}
-Loads a composite post-quantum PGP private key (ML-KEM-768 + X25519 / ML-DSA-65 + Ed25519, IETF OpenPGP-PQC) from an armored key file into one of the four PQC slots (the RSA slots). Requires firmware v3.1.0 or newer, config mode, and **Node.js** on PATH (the key file is parsed with the bundled OpenPGP.js). A raw 160-byte seed blob can instead be loaded with `setkey PQC1 p [hex]`.
+Loads a composite post-quantum PGP private key (ML-KEM-768 + X25519 / ML-DSA-65 + Ed25519, IETF OpenPGP-PQC) from an armored key file into one of the four PQC slots (the RSA slots). Requires firmware v3.1.0 or newer and config mode. The key file is parsed with the bundled OpenPGP.js, which needs **Node.js** on PATH; from python-onlykey 1.3.4 a key file without a passphrase is read [without Node.js](#install-node). A raw 160-byte seed blob can instead be loaded with `setkey PQC1 p [hex]`. From python-onlykey 1.3.4, leave [passphrase] out to be asked for it instead of typing it on the command line.
 
 #### signpqc [PQC1-PQC4] [ecc|pqc] [digest hex | file] {#signpqc}
 Signs a digest with one half of the composite PQC PGP key in a PQC slot: `ecc` gives a 64-byte Ed25519 signature, `pqc` a 3309-byte ML-DSA-65 signature, printed as hex. Requires firmware v3.1.0 or newer and asks you to confirm on the OnlyKey ([stored keys](/user-input-modes) user input mode).
@@ -673,4 +693,4 @@ Once removed, list current resident keys to verify:
 
 ## Third-party code
 
-`onlykey/openpgp_bridge/openpgp.js` is [OpenPGP.js](https://openpgpjs.org) v6, licensed under the GNU LGPL v3. `loadpqc` runs it (through Node.js) to read composite PQC PGP key files.
+`onlykey/openpgp_bridge/openpgp.js` is [OpenPGP.js](https://openpgpjs.org) v6, licensed under the GNU LGPL v3. `loadkey` and `loadpqc` run it (through Node.js, when installed) to read PGP key files.

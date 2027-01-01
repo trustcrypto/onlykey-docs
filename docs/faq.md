@@ -99,7 +99,7 @@ No. onlykey-agent keeps using the same derivation by default, so your existing S
 
 ## What do I need to run onlykey-cli and onlykey-agent?
 
-Python 3.10 or newer for the current releases, python-onlykey 1.3.2 and onlykey-agent 1.1.18. On Windows and Linux you can instead use the [stand-alone onlykey-cli](/command-line#installation), which needs no Python. See [Version Compatibility](/compatibility).
+Python 3.10 or newer for the current releases, python-onlykey 1.3.4 and onlykey-agent 1.1.19. On Windows and Linux you can instead use the [stand-alone onlykey-cli](/command-line#installation), which needs no Python. See [Version Compatibility](/compatibility).
 
 ## What does entering the self destruct PIN do?
 

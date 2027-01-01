@@ -86,6 +86,8 @@ $ age -R work-recipient.txt -o report.pdf.age report.pdf
 ```
 
 Anyone can do this step with your recipient; the OnlyKey is not needed to encrypt.
+
+With python-onlykey 1.3.4 or later you can also encrypt with the identity file, `age -e -i work-identity.txt -o report.pdf.age report.pdf`. The plugin then asks the OnlyKey for the public key, so the OnlyKey must be plugged in, unlocked and not in config mode.
 :::
 
 :::callout
@@ -100,7 +102,7 @@ Confirm on OnlyKey: press any button, or if it is set to challenge-code mode ent
 ## Use a stored key {#stored-keys}
 
 :::warning "⚠️ Warning"
-Generating a stored key **replaces any key already in that slot**. The default is ECC1; choose another slot with `--slot` (101-116 are ECC1-ECC16).
+Generating a stored key **replaces any key already in that slot**. The default is ECC1; choose another slot with `--slot` (101-116 are ECC1-ECC16). From python-onlykey 1.3.4 the plugin asks before it generates; `--yes` skips the question.
 :::
 
 :::callout
