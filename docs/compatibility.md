@@ -16,8 +16,8 @@ Use this page to check which versions of the OnlyKey software go with your firmw
 | --- | --- | --- |
 | **Web app** | [apps.onlykey.io](https://apps.onlykey.io) (web app 4.0.0) | [apps.crp.to](https://apps.crp.to) |
 | **OnlyKey App** | 6.0.0, needed to change the 3.1.0 settings in the app | 6.0.0, or an older app (5.3.6 on Windows and macOS, 5.5.0 on Linux) |
-| **onlykey-cli** (python-onlykey) | 1.3.2 (1.3.1 or later is needed for post-quantum keys, age and the 3.1.0 settings) | 1.3.2 or older |
-| **onlykey-agent** | 1.1.18 (1.1.17 or later is needed for `derived-v2` keys) | 1.1.18 or older |
+| **onlykey-cli** (python-onlykey) | 1.3.4 (1.3.1 or later is needed for post-quantum keys, age and the 3.1.0 settings) | 1.3.4 or older |
+| **onlykey-agent** | 1.1.19 (1.1.17 or later is needed for `derived-v2` keys) | 1.1.19 or older |
 | **Python** | 3.10 or newer for onlykey-cli 1.3.1+ and onlykey-agent 1.1.17+ (none for the stand-alone onlykey-cli executables) | Same |
 
 If a key on firmware 3.0.4 or older is plugged in at apps.onlykey.io, the page says that no OnlyKey answered and links to apps.crp.to. OnlyKey App 6.0.0 shows the 3.1.0-only settings only when the OnlyKey has firmware 3.1.0 or later.

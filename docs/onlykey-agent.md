@@ -1,6 +1,6 @@
 ---
 title: OnlyKey SSH/GPG agent
-description: Use OnlyKey as a hardware SSH and GnuPG agent on Linux, macOS and Windows - SSH logins, Git signing, GPG signing and decryption, pass. onlykey-agent 1.1.18.
+description: Use OnlyKey as a hardware SSH and GnuPG agent on Linux, macOS and Windows - SSH logins, Git signing, GPG signing and decryption, pass. onlykey-agent 1.1.19.
 slug: onlykey-agent
 last_updated: Dec, 12, 2026
 keywords: OnlyKey, onlykey-agent, onlykey-gpg, SSH, GPG, GnuPG, Git signing, pass, derived keys
@@ -35,8 +35,9 @@ For file encryption with [age](https://age-encryption.org), use [age-plugin-only
 
 ## What's new {#whats-new}
 
-onlykey-agent **1.1.18** (with lib-agent 1.0.10 and python-onlykey 1.3.2) is the current release. It needs Python 3.10 or newer.
+onlykey-agent **1.1.19** (with lib-agent 1.0.11 and python-onlykey 1.3.4) is the current release. It needs Python 3.10 or newer.
 
+- **Challenge code with GnuPG (1.1.19):** when GnuPG starts the agent in the background, the "Confirm on OnlyKey" message with the code is shown in the terminal GnuPG is running in, or in a pinentry window when there is no terminal.
 - **OnlyKey DUO challenge codes (1.1.18):** in challenge-code mode the agent shows a code made of the DUO's buttons 1-3. Earlier versions could show buttons the DUO does not have.
 - **Derivation v2 (1.1.17, opt-in):** `--skey derived-v2` and `--dkey derived-v2` give a new set of keys from a stronger, HKDF-SHA256 derivation. Needs firmware 3.1.0. [Your existing keys do not change](#derived-v2).
 - **Windows (1.1.17):** the SSH agent works with the OpenSSH that comes with Windows, and GPG works with Gpg4win. No WSL needed.
