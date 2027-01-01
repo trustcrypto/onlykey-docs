@@ -34,6 +34,10 @@ sys-usb dom0 allow,user=root
 dpkg -i OnlyKey_6.0.0_amd64.deb
 ```
 
+:::note
+Install the .deb in the **template** your USB qube is based on, then restart the USB qube. Software installed inside an app qube or a disposable qube is gone after that qube restarts, because only its home directory is kept. Templates have no network access by default, so download the file in another qube and copy it over with `qvm-copy`. The same applies to the command-line tools in Option 2.
+:::
+
 If your USB qube is based on a non-debian Linux distribution and the .deb file is incompatible there are two additional options available.
 
 **Option 1** - Use one of the alternative Linux install methods for the OnlyKey App described [here](/linux#install-app).
