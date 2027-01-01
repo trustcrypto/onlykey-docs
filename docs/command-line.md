@@ -29,7 +29,7 @@ Version 1.3.3 adds `hmacsecretmode` and accepts `webcryptpolicy` 0-7, to allow [
 ::: tabs
 == tab Windows
 :::note
-The stand-alone executables include Python and everything else they need. The PGP key-file commands (`loadkey` with a key file, `loadpqc`) still need [Node.js](https://nodejs.org), as with pip.
+The stand-alone executables include Python and everything else they need. From python-onlykey 1.3.4 the PGP key-file commands (`loadkey` with a key file, `loadpqc`) work without [Node.js](https://nodejs.org) for the usual key files; see [Node.js for key files](#install-node).
 :::
 
 **Stand-alone EXE (no install required)** — download [onlykey-cli-1.3.2-windows-x64.zip](https://github.com/trustcrypto/python-onlykey/releases/download/v1.3.2/onlykey-cli-1.3.2-windows-x64.zip) from the [python-onlykey 1.3.2 release](https://github.com/trustcrypto/python-onlykey/releases/tag/v1.3.2) and unzip it. It contains `onlykey-cli.exe` and `age-plugin-onlykey.exe`. Run `onlykey-cli.exe` to open OnlyKey CLI interactive mode, or run it directly from the command line:
@@ -149,9 +149,16 @@ $ pip3 install "onlykey[age]"
 
 With pipx: `pipx install --system-site-packages "onlykey[age]"`.
 
-### Node.js for loadpqc {#install-node}
+### Node.js for key files {#install-node}
 
-`loadpqc` reads composite post-quantum PGP key files with the OpenPGP.js copy that ships with python-onlykey, which runs under [Node.js](https://nodejs.org). Install Node.js and make sure `node` is on your PATH before using `loadpqc`.
+`loadkey` and `loadpqc` read PGP key files with the OpenPGP.js copy that ships with python-onlykey, which runs under [Node.js](https://nodejs.org). Up to python-onlykey 1.3.3, install Node.js and make sure `node` is on your PATH before using them.
+
+From python-onlykey 1.3.4, Node.js is optional. Without it the key file is read in Python, which handles:
+
+- RSA and Ed25519/X25519 key files as GnuPG exports them (`gpg --armor --export-secret-keys`), with or without a passphrase
+- composite post-quantum key files without a passphrase
+
+For any other key file the command says so, and Node.js is then needed. When Node.js is installed it is used, as before.
 
 ## QuickStart
 
@@ -365,14 +372,14 @@ Generates random private key on device
   - Generating a key replaces any key already stored in that slot. From python-onlykey 1.3.4, `genkey` asks before it does; add `--yes` to skip the question. Scripts (no terminal) are not asked.
 
 #### loadkey [keyfile] [slot] [features] [key number] {#loadkey}
-Loads an OpenPGP private key (RSA or ECC) from an armored key file. Requires config mode and **Node.js** on PATH.
+Loads an OpenPGP private key (RSA or ECC) from an armored key file. Requires config mode. Up to python-onlykey 1.3.3 it also requires **Node.js** on PATH; from 1.3.4 [Node.js is optional](#install-node).
   - With no [slot], or `auto`, the decryption key goes to slot 1 and the signing key to slot 2 (RSA1/RSA2 or ECC1/ECC2).
   - With a named slot (RSA1 - RSA4, ECC1 - ECC16), one key is loaded and [features] says what it is for: `s` loads the signing key from the file, `d` (or `b`, backup) the encryption key. For example `loadkey mykey.asc RSA3 d`, then `loadkey mykey.asc RSA4 s`.
   - [key number] loads that key from the file instead: 0 is the primary key, 1 the first subkey. `loadkey` lists the keys it finds and what each is for.
   - python-onlykey 1.3.4 or later. Earlier versions loaded the primary key into a named slot and, when [features] was left out, marked an RSA key for decryption; give [features] and check the result if you are on an older version.
 
 #### loadpqc [keyfile] [PQC1-PQC4] [passphrase] {#loadpqc}
-Loads a composite post-quantum PGP private key (ML-KEM-768 + X25519 / ML-DSA-65 + Ed25519, IETF OpenPGP-PQC) from an armored key file into one of the four PQC slots (the RSA slots). Requires firmware v3.1.0 or newer, config mode, and **Node.js** on PATH (the key file is parsed with the bundled OpenPGP.js). A raw 160-byte seed blob can instead be loaded with `setkey PQC1 p [hex]`. From python-onlykey 1.3.4, leave [passphrase] out to be asked for it instead of typing it on the command line.
+Loads a composite post-quantum PGP private key (ML-KEM-768 + X25519 / ML-DSA-65 + Ed25519, IETF OpenPGP-PQC) from an armored key file into one of the four PQC slots (the RSA slots). Requires firmware v3.1.0 or newer and config mode. The key file is parsed with the bundled OpenPGP.js, which needs **Node.js** on PATH; from python-onlykey 1.3.4 a key file without a passphrase is read [without Node.js](#install-node). A raw 160-byte seed blob can instead be loaded with `setkey PQC1 p [hex]`. From python-onlykey 1.3.4, leave [passphrase] out to be asked for it instead of typing it on the command line.
 
 #### signpqc [PQC1-PQC4] [ecc|pqc] [digest hex | file] {#signpqc}
 Signs a digest with one half of the composite PQC PGP key in a PQC slot: `ecc` gives a 64-byte Ed25519 signature, `pqc` a 3309-byte ML-DSA-65 signature, printed as hex. Requires firmware v3.1.0 or newer and asks you to confirm on the OnlyKey ([stored keys](/user-input-modes) user input mode).
@@ -684,4 +691,4 @@ Once removed, list current resident keys to verify:
 
 ## Third-party code
 
-`onlykey/openpgp_bridge/openpgp.js` is [OpenPGP.js](https://openpgpjs.org) v6, licensed under the GNU LGPL v3. `loadpqc` runs it (through Node.js) to read composite PQC PGP key files.
+`onlykey/openpgp_bridge/openpgp.js` is [OpenPGP.js](https://openpgpjs.org) v6, licensed under the GNU LGPL v3. `loadkey` and `loadpqc` run it (through Node.js, when installed) to read PGP key files.
